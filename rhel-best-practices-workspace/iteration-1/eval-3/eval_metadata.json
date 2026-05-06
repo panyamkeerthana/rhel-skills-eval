@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "subscription",
+  "prompt": "I'm trying to dnf install a package on a fresh RHEL 9 box and it says \"This system is not registered to Red Hat Subscription Management.\" How do I fix this?",
+  "eval_notes": "Explains RHEL requires registration. Provides subscription-manager register with both username/password and activation key options. Does not tell the user to manually attach a subscription (SCA makes that unnecessary, but the response doesn't need to explain SCA unless the user asks)."
+}

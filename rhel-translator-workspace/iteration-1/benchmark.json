@@ -1,0 +1,274 @@
+{
+  "skill_name": "rhel-translator",
+  "total_evals": 19,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "description": "Evaluations with the rhel-translator skill loaded",
+      "score": {
+        "mean": 91.3157894736842,
+        "stddev": 8.373586989118074,
+        "min": 68,
+        "max": 100
+      },
+      "pass_rate": {
+        "mean": 0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "results": [
+        {
+          "eval_id": 0,
+          "eval_name": "tuned",
+          "score": 91,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "system-roles",
+          "score": 75,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 10,
+          "eval_name": "xorg-wayland",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 11,
+          "eval_name": "nvidia-drivers",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 12,
+          "eval_name": "virtualization",
+          "score": 100,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 13,
+          "eval_name": "vdo-storage",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 14,
+          "eval_name": "ad-integration",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 15,
+          "eval_name": "image-builder",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 16,
+          "eval_name": "packer-kickstart",
+          "score": 68,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 17,
+          "eval_name": "leapp-upgrade",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 18,
+          "eval_name": "convert2rhel",
+          "score": 100,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "app-streams-php",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "containers",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 4,
+          "eval_name": "firewall-networking",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 5,
+          "eval_name": "luks-nbde",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 6,
+          "eval_name": "syslog-paths",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 7,
+          "eval_name": "ntpdate-chrony",
+          "score": 78,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 8,
+          "eval_name": "apache-httpd",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 9,
+          "eval_name": "web-console",
+          "score": 95,
+          "pass_rate": 0
+        }
+      ]
+    },
+    {
+      "name": "without_skill",
+      "description": "Evaluations without any skill (base model)",
+      "score": {
+        "mean": 68.78947368421052,
+        "stddev": 24.019850465277027,
+        "min": 35,
+        "max": 95
+      },
+      "pass_rate": {
+        "mean": 0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "results": [
+        {
+          "eval_id": 0,
+          "eval_name": "tuned",
+          "score": 82,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "system-roles",
+          "score": 55,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 10,
+          "eval_name": "xorg-wayland",
+          "score": 35,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 11,
+          "eval_name": "nvidia-drivers",
+          "score": 85,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 12,
+          "eval_name": "virtualization",
+          "score": 35,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 13,
+          "eval_name": "vdo-storage",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 14,
+          "eval_name": "ad-integration",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 15,
+          "eval_name": "image-builder",
+          "score": 45,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 16,
+          "eval_name": "packer-kickstart",
+          "score": 45,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 17,
+          "eval_name": "leapp-upgrade",
+          "score": 60,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 18,
+          "eval_name": "convert2rhel",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "app-streams-php",
+          "score": 35,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "containers",
+          "score": 46,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 4,
+          "eval_name": "firewall-networking",
+          "score": 60,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 5,
+          "eval_name": "luks-nbde",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 6,
+          "eval_name": "syslog-paths",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 7,
+          "eval_name": "ntpdate-chrony",
+          "score": 65,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 8,
+          "eval_name": "apache-httpd",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 9,
+          "eval_name": "web-console",
+          "score": 95,
+          "pass_rate": 0
+        }
+      ]
+    }
+  ],
+  "delta": {
+    "score": 22.526315789473685,
+    "pass_rate": 0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "eval_id": 2,
+  "eval_name": "kpatch",
+  "prompt": "My manager says we can't reboot our production database server for at least 3 more weeks but there's a critical kernel CVE. Can I patch without rebooting?",
+  "eval_notes": "Recommends kpatch. Checks or asks whether the running kernel is kpatch-eligible (not all kernels receive live patches). Provides dnf install kpatch-dnf and dnf kpatch auto setup. Notes limitations (not all CVEs, SystemTap/kprobe conflict). Emphasizes that a reboot should still be planned for the maintenance window."
+}

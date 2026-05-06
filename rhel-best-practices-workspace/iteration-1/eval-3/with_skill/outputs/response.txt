@@ -1,0 +1,43 @@
+Based on the RHEL best practices skill file, I can now provide you with the solution to your subscription management issue.
+
+## Solution
+
+Your RHEL 9 system needs to be registered with Red Hat Subscription Management to access repositories and install packages. Here's how to fix it:
+
+### Register your system
+
+You have two options:
+
+**Option 1: Register with username and password**
+```bash
+sudo subscription-manager register --username=<username> --password=<password>
+```
+
+**Option 2: Register with an activation key** (preferred for automation)
+```bash
+sudo subscription-manager register --activationkey=<key> --org=<org-id>
+```
+
+After registration, RHEL 9 uses **Simple Content Access (SCA)**, which automatically grants access to all content in your subscription portfolio without needing to manually attach subscriptions to individual systems.
+
+### Verify registration
+
+Check that your system is properly registered:
+```bash
+sudo subscription-manager identity    # Shows org and system UUID
+sudo subscription-manager status       # Overall subscription compliance
+sudo subscription-manager repos --list-enabled  # Shows active repos
+```
+
+### Troubleshooting registration issues
+
+If you encounter SSL/certificate errors during registration, they're usually caused by:
+- **Clock skew**: Check with `timedatectl` and fix with `chronyc makestep`
+- **Proxy intercepting HTTPS traffic**
+- **Corrupted certificates**: Fix with `sudo dnf reinstall subscription-manager-rhsm-certificates`
+
+### Developer Subscription note
+
+If you're using the free Red Hat Developer Subscription for Individuals, it auto-renews annually. If it lapses, renew it at developers.redhat.com - your system won't need to be re-registered; access will resume once the subscription is active.
+
+For detailed registration logs, check `/var/log/rhsm/rhsm.log`.

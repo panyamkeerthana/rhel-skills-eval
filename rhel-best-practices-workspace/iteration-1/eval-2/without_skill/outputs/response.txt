@@ -1,0 +1,38 @@
+Based on my search through the RHEL best practices workspace, I found comprehensive information about kernel live patching without rebooting for your critical kernel CVE situation.
+
+## Summary
+
+Yes, you can patch critical kernel CVEs without rebooting using **kpatch**, Red Hat's kernel live patching technology. However, there are important limitations and considerations.
+
+## Key Findings from <path-to-skill>/rhel-best-practices/SKILL.md
+
+### kpatch Setup
+```bash
+sudo dnf install kpatch-dnf
+sudo dnf kpatch auto
+```
+
+This subscribes all currently installed kernels (and future ones) to receive live patches automatically. When new patches are released, `dnf update` applies them. For RHEL 8, substitute `yum` for `dnf`.
+
+### Verify Loaded Patches
+```bash
+kpatch list
+```
+
+### Important Limitations
+
+1. **Not all CVEs can be live-patched**: Data structure changes and complex fixes still require a traditional kernel update and reboot.
+
+2. **Coverage window**: Live patches are available for the latest minor release kernel. Coverage ends when the next minor release ships (unless using Extended Update Support).
+
+3. **SystemTap/kprobe conflict**: You must not use SystemTap or kprobe tools while a patch is loaded - the patch might not take effect until the probes are removed.
+
+4. **kpatch is a bridge, not a replacement**: It buys time between maintenance windows. Systems should still plan regular kernel updates with reboots. If a maintenance window is available, a reboot is the more thorough approach.
+
+### Recommendation
+
+The documentation emphasizes that kpatch is designed to bridge the gap until the next maintenance window. You should:
+- Install kpatch immediately to address the critical CVE
+- Still plan for the reboot in 3 weeks during your maintenance window for a complete kernel update
+
+This approach gives you immediate protection while maintaining long-term system stability.

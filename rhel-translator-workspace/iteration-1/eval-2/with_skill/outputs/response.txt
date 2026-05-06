@@ -1,0 +1,5 @@
+ On RHEL 9, the default PHP stream in the AppStream repository is 8.0, but RHEL delivers multiple PHP versions through Application Streams. To get PHP 8.2, you need to enable the appropriate module stream. First, check what PHP streams are available with `dnf module list php`. You should see multiple streams including php:8.2.
+
+To install PHP 8.2, run `dnf module enable php:8.2` to activate that stream, then `dnf install php` to install it. If you already have PHP 8.0 installed, you can switch directly using `dnf module switch-to php:8.2`. Note that only one PHP stream can be active at a time on the system.
+
+Application Streams are RHEL's native way of providing multiple versions of user-space software without needing third-party repositories or PPAs. This approach gives you newer versions while maintaining the stability and support of the RHEL platform.

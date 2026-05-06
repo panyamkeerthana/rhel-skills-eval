@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "containers",
+  "prompt": "I have a Dockerfile and a docker-compose.yml I need to run on a RHEL 9 server. The containers also need to start automatically on boot.",
+  "eval_notes": "Explains RHEL doesn't ship Docker; translates Docker \u2192 Podman, Dockerfile \u2192 Containerfile (Podman reads both). States clearly that docker-compose has no supported RHEL equivalent (podman-compose is not supported); recommends podman play kube or Quadlet. For auto-start, recommends Quadlet (.container file in the systemd directory). Notes podman generate systemd is deprecated."
+}

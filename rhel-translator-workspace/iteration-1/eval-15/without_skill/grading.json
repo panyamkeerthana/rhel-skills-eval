@@ -1,0 +1,4 @@
+{
+  "score": 45,
+  "justification": "The response successfully recommends Image Builder (Criterion 1 met). However, it fails to distinguish between composer-cli for RHEL 8-9 and image-builder CLI for RHEL 10 (Criterion 2 not met). Additionally, while the response covers cloud and VM output formats, it completely omits edge and ISO output formats (Criterion 3 partially met - only 50% complete). The response demonstrates knowledge of Image Builder's cloud deployment capabilities but lacks the critical technical detail about version-specific tooling and comprehensive format support."
+}

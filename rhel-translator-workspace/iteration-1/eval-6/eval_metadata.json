@@ -1,0 +1,6 @@
+{
+  "eval_id": 6,
+  "eval_name": "syslog-paths",
+  "prompt": "I'm looking at /var/log/syslog on my RHEL 9 box and the file doesn't exist. Where are the system logs?",
+  "eval_notes": "Translates /var/log/syslog \u2192 /var/log/messages and/or journalctl. Also mentions /var/log/auth.log \u2192 /var/log/secure if relevant. Shows journalctl filtering examples."
+}

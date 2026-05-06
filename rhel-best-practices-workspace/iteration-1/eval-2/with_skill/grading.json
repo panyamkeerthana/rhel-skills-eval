@@ -1,0 +1,4 @@
+{
+  "score": 84,
+  "justification": "The answer correctly recommends kpatch with proper setup commands and identifies the key limitations. It mentions that not all CVEs are kpatch-eligible and correctly warns about the SystemTap/kprobe conflict. However, the answer misses important details from the RHEL best practices skill: (1) Live patches are available only for the latest minor release kernel, with coverage ending when the next minor release ships; (2) The answer doesn't mention checking `dnf needs-restarting -r` to assess pending kernel updates and confirm whether kpatch is appropriate for the current situation. The skill file emphasizes that kpatch 'buys time between maintenance windows' and provides this diagnostic command as context for when to recommend kpatch versus a reboot. These omissions represent incomplete guidance on the scope and applicability of kpatch coverage, though the core recommendation and most key limitations are present."
+}

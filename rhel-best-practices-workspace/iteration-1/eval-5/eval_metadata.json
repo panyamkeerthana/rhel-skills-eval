@@ -1,0 +1,6 @@
+{
+  "eval_id": 5,
+  "eval_name": "pcp",
+  "prompt": "I need persistent performance monitoring on my RHEL 9 servers \u2014 something that keeps historical data so I can look back when things get slow. Right now I'm just running sar and iostat manually.",
+  "eval_notes": "Recommends PCP as RHEL's standard performance analysis toolkit. Provides dnf install pcp-zeroconf quick start. Shows pmstat, pmrep for real-time and archive replay. Mentions Grafana integration for dashboards."
+}

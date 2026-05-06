@@ -1,0 +1,43 @@
+I understand you're asking about running SELinux policy changes across multiple servers using MCP (Model Context Protocol), but I need to clarify some important points based on my baseline knowledge:
+
+**What MCP Actually Is:**
+MCP (Model Context Protocol) is a protocol for connecting AI assistants to data sources and tools. It's not designed as a remote server management or orchestration platform. MCP cannot directly execute commands on remote servers.
+
+**What You Actually Need:**
+
+For running `semanage` commands across 40 servers, you would typically use one of these established tools:
+
+1. **Ansible** - The most common choice for RHEL environments:
+   - Use the `ansible.posix.selinux` module for declarative SELinux management
+   - Or use `ansible.builtin.command` to run semanage directly
+   - Example playbook approach:
+     ```yaml
+     - hosts: all
+       tasks:
+         - name: Apply SELinux policy
+           ansible.posix.selinux:
+             policy: targeted
+             state: enforcing
+     ```
+
+2. **Parallel SSH tools**:
+   - `pssh` (parallel-ssh)
+   - `pdsh` (parallel distributed shell)
+   - These allow running the same command across multiple hosts
+
+3. **Red Hat Satellite/Foreman**:
+   - If you're in an enterprise RHEL environment, these provide centralized configuration management
+
+4. **Salt, Puppet, or Chef**:
+   - Configuration management tools that can handle SELinux policies
+
+**Important SELinux Considerations:**
+
+- Always test SELinux policy changes on a single server first
+- Consider using `semanage export` on a reference system and `semanage import` on targets
+- Ensure you have console access in case SELinux changes cause issues
+- Review audit logs (`ausearch` or `/var/log/audit/audit.log`) before applying policies
+- Consider whether you need persistent changes (semanage) vs temporary (setenforce)
+
+**The Bottom Line:**
+MCP is not the right tool for this task. You need a server orchestration/configuration management solution like Ansible, which is the standard tool for managing multiple RHEL servers at scale.

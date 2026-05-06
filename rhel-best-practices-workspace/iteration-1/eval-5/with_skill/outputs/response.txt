@@ -1,0 +1,59 @@
+Based on the RHEL best practices skill file, I can provide comprehensive guidance on persistent performance monitoring for RHEL 9 servers with historical data retention.
+
+## Key Finding: PCP (Performance Co-Pilot) is the Solution
+
+For RHEL 9, **Performance Co-Pilot (PCP)** is the recommended solution for persistent performance monitoring with historical data. It replaces ad-hoc usage of `sar` and `iostat` with a structured, comprehensive monitoring framework.
+
+### Why PCP?
+
+- **Automatic historical data collection**: Archives performance data to `/var/log/pcp/` automatically
+- **Comprehensive metrics**: Collects hundreds of kernel, process, disk, network, and application metrics out of the box
+- **Structured and queryable**: Unlike manual `sar`/`iostat` runs, PCP provides consistent data retention you can query retroactively
+- **sar-compatible output**: Can replicate `sar` reporting if you're familiar with that format
+- **Extensible**: Supports custom metrics via PMDAs (Performance Metric Domain Agents)
+
+### Quick Start Installation
+
+The skill file recommends using `pcp-zeroconf` for automatic setup:
+
+```bash
+sudo dnf install pcp-zeroconf
+```
+
+This single package:
+- Enables and starts `pmcd` (metrics collector daemon)
+- Enables and starts `pmlogger` (logging daemon for historical data)
+- Enables and starts `pmie` (inference engine for alerting)
+- Configures automatic log archiving to `/var/log/pcp/`
+
+### Using Historical Data
+
+**Real-time monitoring** (replacement for current `iostat`/`sar` usage):
+```bash
+pmstat                          # vmstat-like overview
+pmrep :sar-u                    # CPU utilization (sar-compatible format)
+pmrep disk.dev.read disk.dev.write   # disk I/O
+pminfo -f mem.util.available    # specific metrics
+```
+
+**Reviewing historical data** (the key capability you need):
+```bash
+pmrep -a /var/log/pcp/pmlogger/$(hostname)/<YYYYMMDD.HH.MM> :sar-u
+pmdumplog -l /var/log/pcp/pmlogger/$(hostname)/<YYYYMMDD.HH.MM>
+```
+
+### Optional: Grafana Dashboards
+
+For visualization of historical trends:
+```bash
+sudo dnf install grafana grafana-pcp
+sudo systemctl enable --now grafana-server pmproxy
+```
+
+Access dashboards at `http://<hostname>:3000` and add the PCP Redis data source.
+
+### Summary
+
+PCP is RHEL's standard performance monitoring toolkit and is specifically designed to solve your use case — persistent data collection with the ability to review historical performance when investigating slowdowns. The `pcp-zeroconf` package provides zero-configuration setup with sensible defaults for data retention.
+
+**Relevant file**: `<path-to-skill>/rhel-best-practices/SKILL.md` (lines 318-351 cover the Performance Monitoring with PCP domain)

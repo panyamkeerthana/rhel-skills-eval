@@ -1,0 +1,6 @@
+{
+  "eval_id": 14,
+  "eval_name": "ad-integration",
+  "prompt": "I need to join my RHEL 9 servers to our Active Directory domain. What's the recommended approach?",
+  "eval_notes": "Recommends SSSD + realm join <domain>. Mentions authselect for authentication configuration (replaces authconfig on RHEL 8+)."
+}

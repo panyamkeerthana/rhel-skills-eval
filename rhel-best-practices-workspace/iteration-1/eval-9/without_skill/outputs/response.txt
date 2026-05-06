@@ -1,0 +1,75 @@
+Based on my knowledge of Red Hat Enterprise Linux subscriptions, you're likely referring to **Red Hat Insights**, which is the proactive monitoring and management service included with RHEL subscriptions.
+
+## What is Red Hat Insights?
+
+Red Hat Insights is a predictive analytics tool that proactively identifies availability, performance, and security risks in your Red Hat infrastructure. It's included with most RHEL subscriptions at no additional cost.
+
+## How to Check if Your Servers Are Enrolled
+
+### 1. Check the insights-client service status
+
+```bash
+sudo systemctl status insights-client
+```
+
+If the service is active and enabled, your system is likely enrolled.
+
+### 2. Verify insights-client is installed
+
+```bash
+rpm -q insights-client
+```
+
+### 3. Check registration status
+
+```bash
+sudo insights-client --status
+```
+
+This command will show whether the system is registered with Insights and when it last checked in.
+
+### 4. Check the configuration file
+
+```bash
+cat /etc/insights-client/insights-client.conf
+```
+
+Look for settings that might indicate enrollment status.
+
+### 5. Verify through the Web Console
+
+- Log in to **https://console.redhat.com/insights**
+- Navigate to the Insights → Inventory section
+- Search for your hostname to see if it appears in the enrolled systems list
+
+### 6. Check subscription-manager
+
+```bash
+sudo subscription-manager status
+```
+
+This shows your subscription status, though it doesn't directly indicate Insights enrollment.
+
+## How to Register if Not Enrolled
+
+If you find that insights-client is installed but not registered:
+
+```bash
+sudo insights-client --register
+```
+
+Or if it's not installed:
+
+```bash
+sudo dnf install insights-client
+sudo insights-client --register
+```
+
+## Additional Notes
+
+- Insights requires an active RHEL subscription
+- The client typically runs daily via a systemd timer
+- Data is uploaded to Red Hat's cloud service for analysis
+- You can view recommendations, security advisories, and configuration issues through the web portal
+
+The service was previously called "Red Hat Access Insights" but is now simply "Red Hat Insights."

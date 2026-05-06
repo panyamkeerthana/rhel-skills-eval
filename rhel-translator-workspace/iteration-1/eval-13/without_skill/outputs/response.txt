@@ -1,0 +1,5 @@
+On RHEL 9, the standalone VDO management commands (the Python-based vdo tools) were removed. VDO is now only available through LVM integration. Instead of using commands like `vdo create`, you need to use LVM to create VDO volumes.
+
+To set up deduplication and compression on RHEL 9, use the LVM-VDO interface. First, ensure you have the necessary packages installed (lvm2 and vdo), then create a VDO logical volume with: `lvcreate --type vdo -n <vdo_name> -L <size> -V <virtual_size> <volume_group>`. For example: `lvcreate --type vdo -n myvdo -L 100G -V 500G myvg` creates a VDO volume with 100GB physical space and 500GB virtual space. You can then create a filesystem on it and mount it normally.
+
+You can manage the VDO volume using standard LVM commands like `lvdisplay`, `lvextend`, and `lvremove`. To view VDO statistics, use `vdostats` or check the volume with `lvs -o +vdo_compression_state,vdo_index_state,vdo_used_size,vdo_saving_percent`.

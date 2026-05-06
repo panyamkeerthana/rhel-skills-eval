@@ -1,0 +1,50 @@
+Based on the RHEL best practices skill file, I can now provide a comprehensive answer about investigating the kernel panic. Let me extract the key information from the kdump section:
+
+## Investigation Summary
+
+For a kernel panic on a RHEL production database server, the investigation path focuses on **kdump and vmcore analysis**. Here's what needs to be done:
+
+### Immediate Steps
+
+1. **Check for the vmcore dump**:
+   - Look in `/var/crash/` for a timestamped directory containing the memory dump
+   - Command: `ls -la /var/crash/`
+
+2. **Verify kdump was active** at the time of the crash:
+   - Command: `systemctl status kdump`
+   - If kdump wasn't running, there won't be a vmcore to analyze
+
+### If a vmcore exists
+
+3. **Analyze the crash dump** using the `crash` utility:
+   ```bash
+   sudo dnf install crash kernel-debuginfo
+   sudo crash /usr/lib/debug/lib/modules/$(uname -r)/vmlinux /var/crash/<timestamp>/vmcore
+   ```
+
+4. **Inside the crash utility**, use these commands:
+   - `bt` - backtrace showing the call stack at crash time
+   - `log` - kernel log messages leading up to the panic
+   - `ps` - process list at the time of crash
+   - `sys` - system information
+
+### If no vmcore exists
+
+5. **Enable kdump for future crashes**:
+   - Verify crashkernel parameter: `cat /proc/cmdline | grep crashkernel`
+   - Version-specific requirements:
+     - **RHEL 7-8**: Should have `crashkernel=auto`
+     - **RHEL 9+**: `crashkernel=auto` not supported; `kexec-tools` handles it automatically
+   - Enable kdump: `sudo systemctl enable --now kdump`
+
+### Next Steps
+
+6. **File a Red Hat Support case** with the vmcore attached, or provide the crash analysis output if the vmcore is too large to upload
+
+7. **Additional resource**: Red Hat's Kdump Helper at https://access.redhat.com/labs/kdumphelper/ can assist with configuration
+
+### Key Files Referenced
+
+- `/var/crash/` - default vmcore location
+- `/etc/kdump.conf` - kdump configuration
+- `/proc/cmdline` - shows current kernel boot parameters including crashkernel reservation

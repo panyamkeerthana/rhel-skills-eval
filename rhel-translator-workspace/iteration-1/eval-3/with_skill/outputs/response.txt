@@ -1,0 +1,7 @@
+On RHEL, Docker is not shipped or supported. The standard container engine is Podman, which is command-compatible with Docker - you can generally replace `docker` with `podman` in your commands. Similarly, your Dockerfile will work as-is, though on RHEL the preferred name is Containerfile (Podman reads both).
+
+However, there's no docker-compose equivalent shipped or supported by Red Hat. `podman-compose` exists but is not part of RHEL. For multi-container workloads, RHEL offers two alternatives: `podman play kube` (which uses Kubernetes YAML instead of docker-compose syntax) or Quadlet (systemd `.container` files). Neither uses docker-compose syntax directly, so you'll need to convert your docker-compose.yml.
+
+For running containers automatically on boot, RHEL uses systemd integration. On RHEL 9 and later, the recommended approach is Quadlet: create `.container` files in `/etc/containers/systemd/` (for rootful containers) or `~/.config/containers/systemd/` (for rootless), then enable them with `systemctl enable --now <name>`. This provides native systemd management with automatic restart on boot.
+
+If you need to preserve docker-compose syntax, you would need to manually convert your docker-compose.yml to either Kubernetes YAML (for `podman play kube`) or individual Quadlet `.container` files. The conversion depends on your specific docker-compose configuration - services, networks, volumes, and environment variables all have Quadlet equivalents but require manual mapping.

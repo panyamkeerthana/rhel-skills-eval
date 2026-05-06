@@ -1,0 +1,115 @@
+Based on my baseline knowledge of RHEL support procedures, here's what you should gather and how to send diagnostic data to Red Hat for a recurring crash issue on RHEL 9:
+
+## Diagnostic Data to Gather
+
+### 1. **System Information**
+- Output from `sosreport` (most important - comprehensive system diagnostic tool)
+- RHEL version: `cat /etc/redhat-release`
+- Kernel version: `uname -r`
+- Hardware details: `dmidecode` or `lshw`
+
+### 2. **Crash-Related Data**
+- **Kernel crash dumps** (vmcore files) from `/var/crash/` if kdump is configured
+- System logs:
+  - `/var/log/messages`
+  - `/var/log/dmesg`
+  - Journal logs: `journalctl -b` (current boot) and previous boots
+- Crash timestamps and patterns
+
+### 3. **Application/Service Logs**
+- Relevant application logs if the crash is service-specific
+- Systemd service status: `systemctl status <service>`
+
+### 4. **Performance Data**
+- Memory usage: `free -h`, `vmstat`
+- CPU information: `top`, `mpstat`
+- Disk I/O: `iostat`, `df -h`
+
+## How to Generate and Send Data
+
+### Using sosreport (Recommended)
+```bash
+# Install sos if not present
+sudo dnf install sos
+
+# Generate the report
+sudo sosreport
+
+# This creates a compressed archive in /var/tmp/
+# Example: sosreport-hostname-2026-05-05-xxxxxxx.tar.xz
+```
+
+The `sosreport` utility automatically collects:
+- System configuration files
+- Log files
+- Package lists
+- Running services
+- Hardware information
+- Kernel parameters
+
+### Sending Data to Red Hat
+
+**Option 1: Through the Customer Portal**
+1. Log in to https://access.redhat.com
+2. Navigate to "Support" → "Open a New Support Case"
+3. Fill in case details (product, severity, summary, description)
+4. Attach the sosreport file and any vmcore files
+5. Submit the case
+
+**Option 2: Using redhat-support-tool CLI**
+```bash
+# Install the tool
+sudo dnf install redhat-support-tool
+
+# Configure with your credentials
+redhat-support-tool config
+
+# Create a case
+redhat-support-tool opencase
+
+# Attach sosreport
+redhat-support-tool addattachment -c <case-number> /var/tmp/sosreport-*.tar.xz
+```
+
+**Option 3: Using FTP (for large files)**
+If files are too large for web upload:
+1. Upload to Red Hat's FTP server: dropbox.redhat.com
+2. Create a directory named with your case number
+3. Upload the sosreport and other files there
+4. Reference this in your support case
+
+## Additional Considerations
+
+### For Kernel Crashes Specifically
+- Ensure `kdump` is enabled and configured:
+  ```bash
+  sudo systemctl is-active kdump
+  sudo kdumpctl status
+  ```
+- If not configured, enable it:
+  ```bash
+  sudo dnf install kexec-tools
+  sudo systemctl enable kdump
+  sudo systemctl start kdump
+  ```
+
+### Information to Include in Case Description
+- **Frequency**: How often crashes occur
+- **Patterns**: Time of day, specific workloads, or triggers
+- **Recent changes**: Updates, configuration changes, new hardware
+- **Business impact**: Severity justification
+- **Reproducer steps**: If crash is reproducible
+
+### File Size Considerations
+- sosreport files are typically 10-100 MB compressed
+- vmcore files can be very large (memory dump size)
+- For large vmcore files, consider using the FTP method or consult Red Hat about alternatives
+
+## Case Severity Levels
+Choose appropriate severity:
+- **Severity 1 (Urgent)**: Production system down, critical impact
+- **Severity 2 (High)**: Major functionality impaired
+- **Severity 3 (Normal)**: Partial, non-critical functionality loss
+- **Severity 4 (Low)**: General usage questions, minor issues
+
+For recurring crashes affecting production, Severity 1 or 2 is typically appropriate, which ensures faster response times from Red Hat support engineers.

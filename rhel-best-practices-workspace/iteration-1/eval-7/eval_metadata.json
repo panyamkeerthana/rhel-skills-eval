@@ -1,0 +1,6 @@
+{
+  "eval_id": 7,
+  "eval_name": "crypto-policies",
+  "prompt": "Some of our older clients can't connect to our RHEL 9 server over TLS. They were working fine when we were on RHEL 8. What changed?",
+  "eval_notes": "Points to crypto policies. Explains RHEL 9 DEFAULT policy is stricter than RHEL 8. Suggests update-crypto-policies --show. If backward compatibility is needed, mentions the LEGACY policy as an option."
+}

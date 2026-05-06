@@ -1,0 +1,6 @@
+{
+  "eval_id": 9,
+  "eval_name": "lightspeed",
+  "prompt": "I think we're paying for some kind of proactive monitoring through our Red Hat subscription but I'm not sure what it's called or whether our servers are enrolled. How do I check?",
+  "eval_notes": "Identifies Red Hat Lightspeed (formerly Insights). Notes users may still call it Insights. If MCP is available, checks whether the client is installed before advising. Shows insights-client --status to check enrollment. Describes capabilities (Advisor, Vulnerability, Compliance, Patch) on the Hybrid Cloud Console. If the client is not installed, offers installation steps since the user is asking about it."
+}

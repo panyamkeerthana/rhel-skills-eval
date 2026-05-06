@@ -1,0 +1,6 @@
+{
+  "eval_id": 5,
+  "eval_name": "luks-nbde",
+  "prompt": "We need our RHEL 9 data center servers to decrypt their LUKS volumes automatically on reboot without someone typing a passphrase. How do we set that up?",
+  "eval_notes": "Recommends Clevis/Tang (Network-Bound Disk Encryption / NBDE). Uses correct naming and capitalization."
+}

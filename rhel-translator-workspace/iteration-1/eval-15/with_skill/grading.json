@@ -1,0 +1,4 @@
+{
+  "score": 95,
+  "justification": "Response exceeds all three required criteria. It clearly recommends Image Builder as the native RHEL tool, explicitly mentions both composer-cli (RHEL 8-9) and image-builder CLI (RHEL 10), and comprehensively notes support for multiple output formats including cloud platforms (AWS, Azure, VMware), bare metal ISO, edge deployments, and containers. The response is accurate, well-structured, and provides additional valuable context about related tools. Minor deduction (5 points) for not explicitly stating all four output categories (cloud, VM, edge, ISO) as separately listed items, though they are all present in the content."
+}

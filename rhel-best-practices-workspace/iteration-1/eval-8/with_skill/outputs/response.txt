@@ -1,0 +1,66 @@
+Based on the RHEL best practices skill file, here's how to run a CIS benchmark scan on RHEL 9 servers:
+
+## Running a CIS Benchmark Scan on RHEL 9
+
+### Installation
+
+First, install the required packages:
+
+```bash
+sudo dnf install openscap-scanner scap-security-guide
+```
+
+These packages provide:
+- `openscap-scanner`: The scanning tool (OpenSCAP)
+- `scap-security-guide`: Security content including CIS profiles for RHEL
+
+### Running the Scan
+
+Execute a CIS benchmark scan with this command:
+
+```bash
+sudo oscap xccdf eval \
+  --profile xccdf_org.ssgproject.content_profile_cis \
+  --results results.xml \
+  /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
+```
+
+This will:
+- Scan the system against the CIS benchmark profile
+- Save detailed results to `results.xml`
+- Display pass/fail results in the terminal
+
+### Generating a Report
+
+To create an HTML report that's easier to review:
+
+```bash
+oscap xccdf generate report results.xml > report.html
+```
+
+You can then view `report.html` in a web browser to see which security controls passed or failed.
+
+### Customizing the Scan (Optional)
+
+If you need to customize which rules apply, you can use the `autotailor` tool to select or deselect specific rules:
+
+```bash
+autotailor -o tailoring.xml \
+  --select rule_id --unselect rule_id \
+  /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml xccdf_profile_id
+```
+
+### Available Security Profiles
+
+The `scap-security-guide` package includes multiple profiles beyond CIS:
+- CIS (Center for Internet Security)
+- DISA-STIG (Defense Information Systems Agency Security Technical Implementation Guide)
+- ANSSI (French National Cybersecurity Agency)
+- HIPAA (Health Insurance Portability and Accountability Act)
+- PCI-DSS (Payment Card Industry Data Security Standard)
+
+### Fleet-wide Compliance Tracking (Optional)
+
+If your systems are registered with Red Hat Lightspeed (formerly Insights), the Compliance service can track OpenSCAP policy adherence across all registered systems through the Hybrid Cloud Console at console.redhat.com.
+
+The scan is read-only and won't modify your system. Review the results to understand which security controls need remediation, then address them based on your organization's security requirements.

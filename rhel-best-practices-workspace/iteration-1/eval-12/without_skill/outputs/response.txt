@@ -1,0 +1,152 @@
+Based on my baseline knowledge of RHEL troubleshooting, here's a systematic approach to diagnose your slow and malfunctioning RHEL server:
+
+## Initial Diagnostic Steps
+
+### 1. Check System Resources
+Start by examining CPU, memory, and disk usage:
+```bash
+# Check overall system performance
+top
+# or use htop for a more visual interface
+htop
+
+# Check memory usage
+free -h
+
+# Check disk space
+df -h
+
+# Check disk I/O
+iostat -x 1 5
+```
+
+Look for:
+- High CPU usage (processes consuming excessive CPU)
+- Memory exhaustion (high swap usage)
+- Full disk partitions (especially `/`, `/var`, `/tmp`)
+- High I/O wait times
+
+### 2. Review System Logs
+Check system logs for errors or warnings:
+```bash
+# View recent system messages
+journalctl -xe
+
+# Check for critical/error messages in the last hour
+journalctl -p err -S "1 hour ago"
+
+# Traditional log files
+tail -f /var/log/messages
+dmesg | tail -50
+```
+
+### 3. Check Running Processes
+Identify problematic processes:
+```bash
+# List processes by CPU usage
+ps aux --sort=-%cpu | head -20
+
+# List processes by memory usage
+ps aux --sort=-%mem | head -20
+
+# Check for zombie processes
+ps aux | grep Z
+```
+
+### 4. Network Issues
+If network-related services aren't working:
+```bash
+# Check network connectivity
+ping -c 4 8.8.8.8
+
+# Check network interface status
+ip addr show
+ip link show
+
+# Check listening ports
+ss -tuln
+netstat -tuln
+
+# Check for firewall issues
+firewall-cmd --list-all
+systemctl status firewalld
+```
+
+### 5. Service Status
+Check if critical services are running:
+```bash
+# Check failed services
+systemctl --failed
+
+# Check specific service status
+systemctl status <service-name>
+
+# Review service logs
+journalctl -u <service-name>
+```
+
+## Common Issues and Solutions
+
+### High Load Average
+- Check `/proc/loadavg` or use `uptime`
+- If load is high but CPU usage is low, likely I/O wait
+- Investigate disk performance with `iotop`
+
+### Memory Issues
+- Check for memory leaks in applications
+- Review OOM (Out of Memory) killer logs: `dmesg | grep -i oom`
+- Consider adding swap or increasing RAM
+
+### Disk Space Full
+```bash
+# Find large files
+find / -type f -size +100M -exec ls -lh {} \;
+
+# Find large directories
+du -sh /* | sort -h
+
+# Clean up package cache
+yum clean all  # or dnf clean all
+```
+
+### SELinux Issues
+Sometimes SELinux can block operations:
+```bash
+# Check SELinux status
+getenforce
+
+# Review SELinux denials
+ausearch -m avc -ts recent
+grep AVC /var/log/audit/audit.log | tail -20
+```
+
+### Performance Degradation
+- Check for CPU throttling: `cat /proc/cpuinfo | grep MHz`
+- Review system uptime: `uptime` (sometimes a reboot helps)
+- Check for hardware issues: `dmesg | grep -i error`
+
+## Quick Wins
+
+1. **Clear cache**: `sync; echo 3 > /proc/sys/vm/drop_caches` (temporary)
+2. **Restart problematic services**: `systemctl restart <service>`
+3. **Kill hung processes**: `kill -9 <PID>`
+4. **Check for updates**: `yum update` or `dnf update`
+
+## Systematic Approach
+
+1. **Gather baseline metrics** (CPU, memory, disk, network)
+2. **Review logs** for obvious errors
+3. **Identify the symptom** (slow responses, service failures, timeouts)
+4. **Correlate timeline** (when did it start? what changed?)
+5. **Test hypotheses** (disable services, check configurations)
+6. **Apply fixes** incrementally and verify
+
+## Additional Tools
+
+- `sar` - System Activity Reporter (from sysstat package)
+- `vmstat` - Virtual memory statistics
+- `lsof` - List open files (useful for "too many open files" errors)
+- `strace` - Trace system calls for debugging hung processes
+- `tcpdump` - Network packet analysis
+
+Start with the system resource checks and log review - these usually reveal the root cause quickly. Let me know what you find and I can help you drill down further.

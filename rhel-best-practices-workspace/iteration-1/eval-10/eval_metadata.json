@@ -1,0 +1,6 @@
+{
+  "eval_id": 10,
+  "eval_name": "satellite",
+  "prompt": "We have RHEL servers in a disconnected data center with no internet access. How do we manage patching and content for them?",
+  "eval_notes": "Positions Red Hat Satellite as the solution for disconnected/air-gapped content management. Notes Satellite can sync content from Red Hat CDN and serve it locally."
+}

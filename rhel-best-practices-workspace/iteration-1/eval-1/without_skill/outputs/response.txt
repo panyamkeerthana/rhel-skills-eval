@@ -1,0 +1,73 @@
+Excellent! I now have the complete RHEL best practices documentation with detailed kdump guidance. Let me provide a comprehensive answer based on this documentation.
+
+## Investigation Complete
+
+For a kernel panic investigation on RHEL, here's the diagnostic path based on Red Hat best practices:
+
+### Immediate Steps
+
+**1. Check kdump status and look for vmcore files:**
+
+The kernel panic memory dump (vmcore) should be in `/var/crash/` if kdump was enabled when the crash occurred:
+
+```bash
+ls -la /var/crash/
+```
+
+Each crash creates a timestamped subdirectory containing the vmcore file.
+
+**2. Verify kdump was active at the time of crash:**
+
+```bash
+systemctl status kdump
+```
+
+If kdump is currently inactive, it may not have been running when the crash happened, which means no vmcore was captured.
+
+### Analysis
+
+**If a vmcore exists**, analyze it using the crash utility:
+
+```bash
+sudo dnf install crash kernel-debuginfo
+sudo crash /usr/lib/debug/lib/modules/$(uname -r)/vmlinux /var/crash/<timestamp>/vmcore
+```
+
+Common crash utility commands:
+- `bt` - backtrace showing the call stack at crash time
+- `log` - kernel log messages
+- `ps` - process list at time of crash
+- `sys` - system information
+
+**If no vmcore exists**, kdump needs to be configured going forward:
+
+```bash
+# Enable kdump service
+sudo systemctl enable --now kdump
+
+# Verify crashkernel parameter
+cat /proc/cmdline | grep crashkernel
+```
+
+The crashkernel configuration differs by RHEL version:
+- **RHEL 7-8**: Use `crashkernel=auto`
+- **RHEL 9+**: `crashkernel=auto` is not supported; kexec-tools handles reservation automatically (check with `kdumpctl get-default-crashkernel`)
+
+### Red Hat Support Path
+
+For production database servers, attaching the vmcore to a Red Hat Support case is recommended. First, generate a system report:
+
+```bash
+sudo sos report --batch
+```
+
+This creates `/var/tmp/sosreport-*.tar.xz` with full system configuration. Attach both the sosreport and vmcore (or crash analysis output) when opening the support case.
+
+### Key Files
+
+- `/var/crash/` - vmcore dump location
+- `/etc/kdump.conf` - kdump configuration
+- `/proc/cmdline` - current kernel parameters including crashkernel
+- `/var/log/rhsm/rhsm.log` - subscription manager logs if registration issues arise
+
+The investigation hinges on whether kdump captured a vmcore at the time of the panic. Without it, root cause analysis is significantly limited.

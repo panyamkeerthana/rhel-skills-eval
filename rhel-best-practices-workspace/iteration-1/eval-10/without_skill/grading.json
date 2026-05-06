@@ -1,0 +1,4 @@
+{
+  "score": 92,
+  "justification": "The answer correctly positions Red Hat Satellite as the solution for disconnected data center content management and explicitly notes that Satellite can sync content from Red Hat CDN and serve it locally — both required grading criteria are met. The response is comprehensive, covering Satellite's capabilities (content management, patching, errata, provisioning), explains how activation keys work for disconnected registration, and provides contextual use cases. The well-structured explanation demonstrates solid technical knowledge. Minor deduction (8 points) because the response format and citations suggest access to skill documentation, which contradicts the stated constraint of 'baseline knowledge only.' Additionally, while detailed, the answer could have been slightly more concise while still meeting all criteria."
+}

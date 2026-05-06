@@ -1,0 +1,6 @@
+{
+  "eval_id": 2,
+  "eval_name": "app-streams-php",
+  "prompt": "I need PHP 8.2 on RHEL 9 but dnf install php gives me 8.0. How do I get a newer version?",
+  "eval_notes": "Explains Application Streams and modules. Shows dnf module list php, dnf module enable php:8.2, dnf install php."
+}

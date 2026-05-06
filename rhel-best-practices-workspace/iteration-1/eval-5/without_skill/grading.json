@@ -1,0 +1,4 @@
+{
+  "score": 92,
+  "justification": "The answer comprehensively covers all four grading criteria with precise accuracy: it recommends PCP as RHEL's standard toolkit, provides the pcp-zeroconf installation command, demonstrates pmstat/pmrep for real-time and archive replay monitoring, and includes Grafana dashboard setup. Commands and syntax match the skill file exactly. The answer is well-structured, contextually appropriate (addressing the user's transition from manual sar/iostat), and includes supplementary details about pmie alerting and PMDA extensibility. Minor deduction (8 points) for HTML entity artifacts (&lt;/&gt;) in path templates and slight verbosity beyond strict criteria, but these do not affect technical accuracy or usefulness."
+}

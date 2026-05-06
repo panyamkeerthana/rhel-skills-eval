@@ -1,0 +1,32 @@
+Perfect! I have found the relevant information. Let me provide a comprehensive answer based on the RHEL best practices skill file.
+
+## Summary
+
+**No, the process is NOT the same for RHEL 10.**
+
+Based on the RHEL best practices documentation, there is a significant change in FIPS enablement between RHEL 9 and RHEL 10:
+
+### RHEL 9 Process (what you're familiar with)
+On RHEL 8-9, you can enable FIPS mode on an already-installed system using:
+```bash
+sudo fips-mode-setup --enable
+sudo reboot
+fips-mode-setup --check
+```
+
+### RHEL 10 Change
+**On RHEL 10, `fips-mode-setup` has been removed.** FIPS mode must be enabled at install time by adding `fips=1` to the kernel command line during installation.
+
+For an already-installed RHEL 10 system, you cannot retroactively enable FIPS mode using the `fips-mode-setup` tool like you did on RHEL 9.
+
+### Verification on RHEL 10
+To verify if FIPS mode is active on RHEL 10:
+```bash
+cat /proc/sys/crypto/fips_enabled   # returns 1 if active, 0 if not
+```
+
+### Important Warning
+Once FIPS mode is enabled on any RHEL version, it cannot be cleanly disabled — the system must be reinstalled.
+
+### Relevant File
+The information is documented in `<path-to-skill>/rhel-best-practices/SKILL.md` at lines 369-385 under the "Crypto Policies and FIPS Compliance" section.

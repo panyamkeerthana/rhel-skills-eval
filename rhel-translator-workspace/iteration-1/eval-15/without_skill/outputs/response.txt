@@ -1,0 +1,11 @@
+Yes, Red Hat provides Image Builder as a native tool for creating custom RHEL server images. Image Builder is included with Red Hat Enterprise Linux and supports building images for AWS, Azure, VMware, and other platforms. It allows you to customize system configurations, packages, and settings before deployment.
+
+For cloud platforms like AWS and Azure, you can push customized images directly through the Image Builder application in the RHEL web console. For VMware environments, Image Builder can create images in Open Virtualization Format (.ova) or Virtual Disk (.vmdk) format that you can upload to VMware vSphere. The tool integrates with cloud-init and platform-specific agents (like the Azure Linux Agent) to ensure compatibility.
+
+Image Builder provides a consistent workflow across all three platforms, allowing you to define your base configuration once and generate platform-specific images as needed. This helps maintain consistency across hybrid and multi-cloud deployments while reducing the complexity of managing separate image building processes for each platform.
+
+Sources:
+- [Build RHEL images for Azure with Image Builder](https://www.redhat.com/en/blog/build-rhel-images-azure-image-builder)
+- [How to Create Azure-Compatible RHEL VM Images with Image Builder](https://oneuptime.com/blog/post/2026-03-04-create-azure-compatible-rhel-vm-images-image-builder/view)
+- [Chapter 13. Preparing and uploading cloud images by using RHEL image builder](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/composing_a_customized_rhel_system_image/creating-cloud-images-with-composer_composing-a-customized-rhel-system-image)
+- [Create Custom OS images for KVM, OpenStack, VMware](https://computingforgeeks.com/create-custom-os-images-using-image-builder/)

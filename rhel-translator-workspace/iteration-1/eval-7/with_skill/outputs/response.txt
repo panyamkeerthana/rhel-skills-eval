@@ -1,0 +1,3 @@
+On RHEL 9, ntpdate is deprecated. For a one-time clock correction, use chronyc makestep instead. This forces chronyd to immediately step the system clock regardless of the offset. If chronyd is not running, you can use chronyd -q for a one-time sync (similar to ntpdate behavior) without starting the daemon permanently.
+
+systemd-timesyncd is not used on RHEL. RHEL 7 through 10 use chrony/chronyd as the default NTP implementation. chronyd is enabled and running by default on RHEL 9 installations. You can verify with systemctl status chronyd or check sync status with chronyc tracking. The configuration file is /etc/chrony.conf, not /etc/systemd/timesyncd.conf or /etc/ntp.conf.

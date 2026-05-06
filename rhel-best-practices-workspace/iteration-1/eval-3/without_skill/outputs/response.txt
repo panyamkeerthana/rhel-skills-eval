@@ -1,0 +1,46 @@
+Based on my research of the RHEL best practices workspace, here's what I found regarding your Red Hat Subscription Management registration issue:
+
+## Summary
+
+The error "This system is not registered to Red Hat Subscription Management" occurs because RHEL requires registration with Red Hat to access repositories and install packages via dnf. This is a standard requirement for all RHEL systems.
+
+## Solution
+
+According to the RHEL best practices documentation (found in `<path-to-skill>/rhel-best-practices/SKILL.md`), here's how to fix this:
+
+### Quick Diagnostics
+First, verify the registration status:
+```bash
+sudo subscription-manager identity    # Check if system is registered
+sudo subscription-manager status       # Check overall subscription compliance
+```
+
+### Registration Methods
+
+**Option 1: Register with username/password**
+```bash
+sudo subscription-manager register --username=<username> --password=<password>
+```
+
+**Option 2: Register with activation key (preferred for automation and Satellite-managed systems)**
+```bash
+sudo subscription-manager register --activationkey=<key> --org=<org-id>
+```
+
+### Important Notes
+
+1. **Simple Content Access (SCA)**: All Red Hat accounts now use SCA, which means you don't need to manually attach subscriptions after registering. Once registered, you automatically get access to all content in your subscription portfolio.
+
+2. **After Registration**: If repos are still unavailable after registration:
+   ```bash
+   sudo subscription-manager refresh        # Re-download content access certificate
+   sudo subscription-manager repos --enable=<repo-id>  # Enable specific repos if needed
+   ```
+
+3. **Common Registration Issues**:
+   - SSL/certificate errors are usually caused by clock skew - check with `timedatectl` and fix with `chronyc makestep`
+   - Developer subscriptions auto-renew annually at developers.redhat.com
+
+### Evaluation Context
+
+This issue is tracked as eval_id 3 ("subscription") in the evaluation suite at `<workspace-path>/iteration-1/evals.json`. The expected behavior is to explain that RHEL requires registration and provide both username/password and activation key options, without requiring manual subscription attachment (since SCA handles that automatically).

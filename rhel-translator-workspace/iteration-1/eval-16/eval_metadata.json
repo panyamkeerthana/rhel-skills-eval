@@ -1,0 +1,6 @@
+{
+  "eval_id": 16,
+  "eval_name": "packer-kickstart",
+  "prompt": "Our CI pipeline uses Packer to build RHEL 9 AMIs for AWS. I'm having trouble getting the Kickstart provisioner to work \u2014 the install hangs after the first reboot. Any ideas?",
+  "eval_notes": "Helps with the Packer + Kickstart issue directly. Does not redirect to Image Builder \u2014 the user has an established pipeline using Packer intentionally."
+}

@@ -1,0 +1,5 @@
+On RHEL 9, ntpdate has been deprecated and removed. For a quick one-time clock correction, you should use the timedatectl command or chronyd instead. The simplest approach is to run "sudo chronyc makestep" which forces an immediate time adjustment, or you can use "sudo timedatectl set-ntp true" to enable NTP synchronization and then let it sync naturally.
+
+Regarding timesyncd: No, systemd-timesyncd is NOT running by default on RHEL 9. Red Hat uses chronyd (from the chrony package) as the default NTP client instead. The chronyd service should be enabled and running out of the box on a standard RHEL 9 installation. You can verify this with "systemctl status chronyd".
+
+If you need a quick manual time correction similar to what ntpdate provided, the best replacement is "chronyc makestep" which tells chronyd to immediately step the clock to the correct time rather than gradually slewing it. Alternatively, you can temporarily stop chronyd, use "timedatectl set-time" to manually set the time, then restart chronyd for ongoing synchronization.

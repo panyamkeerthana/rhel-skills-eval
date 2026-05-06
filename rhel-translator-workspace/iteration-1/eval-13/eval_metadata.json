@@ -1,0 +1,6 @@
+{
+  "eval_id": 13,
+  "eval_name": "vdo-storage",
+  "prompt": "I need deduplication and compression on a large storage volume on RHEL 9. The vdo commands I found online don't seem to work.",
+  "eval_notes": "Explains standalone VDO management tools were removed on RHEL 9. VDO is now managed through LVM: lvcreate --type vdo. LVM-VDO is the only supported interface."
+}

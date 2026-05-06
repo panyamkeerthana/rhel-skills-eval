@@ -1,0 +1,36 @@
+Based on the RHEL best practices skill file I found, I can provide you with a comprehensive answer to your question about patching a critical kernel CVE without rebooting.
+
+## Answer
+
+**Yes, you can patch the kernel without rebooting using kpatch (kernel live patching).**
+
+Here's what you need to know:
+
+### Solution: kpatch
+
+1. **Install kpatch support:**
+   ```bash
+   dnf install kpatch-dnf
+   dnf kpatch auto
+   ```
+
+2. **Check if your running kernel is kpatch-eligible:**
+   Not all kernels receive live patches, so you'll need to verify whether a kpatch is available for your specific kernel version and the CVE in question.
+
+3. **Key Limitations to be aware of:**
+   - **Not all CVEs have kpatch versions** - live patches are only created for certain critical vulnerabilities
+   - **Conflicts with SystemTap/kprobe** - if you're using these tools, there may be compatibility issues
+   - **Temporary solution** - kpatch is a stopgap measure, not a permanent fix
+
+### Important Note
+
+**You should still plan for a full reboot during your maintenance window in 3 weeks.** Kpatch allows you to address the immediate security risk, but a proper kernel update with a reboot is the definitive solution and should be completed as soon as your maintenance window allows.
+
+### Verification
+
+After applying the kpatch, you can verify it's active using:
+```bash
+kpatch list
+```
+
+This approach allows you to mitigate the critical kernel CVE immediately while deferring the required reboot until your scheduled maintenance window.

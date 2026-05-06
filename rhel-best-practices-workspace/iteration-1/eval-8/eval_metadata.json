@@ -1,0 +1,6 @@
+{
+  "eval_id": 8,
+  "eval_name": "openscap",
+  "prompt": "My security team wants a CIS benchmark scan on our RHEL 9 servers. How do I run one?",
+  "eval_notes": "Recommends OpenSCAP with scap-security-guide. Provides oscap xccdf eval with the CIS profile, --results-arf, and ssg-rhel9-ds.xml. Shows HTML report generation. Mentions autotailor or the Hybrid Cloud Console for customization."
+}

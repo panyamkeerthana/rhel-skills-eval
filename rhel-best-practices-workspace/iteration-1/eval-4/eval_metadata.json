@@ -1,0 +1,6 @@
+{
+  "eval_id": 4,
+  "eval_name": "sosreport",
+  "prompt": "I need to open a support case with Red Hat about a recurring crash on one of our RHEL 9 servers. What diagnostic data should I gather and how do I send it to them?",
+  "eval_notes": "Recommends sos report (two words, not sosreport \u2014 the command changed on RHEL 8+). Explains output location (/var/tmp/sosreport-*.tar.xz). Mentions --batch and --clean options. Notes upload options: Customer Portal, sos report --upload, or sos upload <file>."
+}

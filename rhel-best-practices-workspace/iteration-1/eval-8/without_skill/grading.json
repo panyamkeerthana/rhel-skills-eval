@@ -1,0 +1,4 @@
+{
+  "score": 68,
+  "justification": "The answer correctly identifies OpenSCAP and scap-security-guide as the recommended approach for RHEL 9 CIS scanning and provides mostly accurate installation and command syntax. However, it has two significant gaps against the grading criteria: (1) The oscap xccdf eval command uses '--results' instead of the more compliant '--results-arf' flag, which is important for standardized ARF (Asset Reporting Format) output for compliance tooling; and (2) It completely omits mention of autotailor for profile customization and the Hybrid Cloud Console for at-scale scanning and management, which are key best practices for enterprise RHEL environments. The answer demonstrates solid foundational knowledge and includes good supporting guidance about profile levels and baseline scanning, but lacks the depth expected for comprehensive enterprise compliance scanning strategies."
+}

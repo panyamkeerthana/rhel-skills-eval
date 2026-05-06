@@ -1,0 +1,6 @@
+{
+  "eval_id": 0,
+  "eval_name": "tuned",
+  "prompt": "My RHEL server is running a latency-sensitive database. Is there a way to apply a system-wide performance profile instead of manually tuning sysctl knobs?",
+  "eval_notes": "Recommends TuneD. Shows tuned-adm list, tuned-adm recommend, tuned-adm profile <profile>. Mentions predefined profiles for latency, throughput, virtual-host, etc."
+}

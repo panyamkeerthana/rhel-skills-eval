@@ -1,0 +1,52 @@
+Based on the RHEL best practices skill file, I can now provide a comprehensive answer about the "Permission denied" error when binding to port 8443.
+
+## Analysis
+
+When you see "Permission denied" errors on RHEL 9 with correct file permissions, this is a classic SELinux issue. Port 8443 is not a standard port, and SELinux enforces port labeling as part of its mandatory access control system.
+
+## What's happening
+
+SELinux is blocking your application from binding to port 8443 because that port isn't labeled with the appropriate SELinux type for your web service. File permissions are only one layer - SELinux provides an additional mandatory access control layer that's enabled by default on RHEL 9.
+
+## Diagnostic steps to confirm
+
+1. Check for SELinux denials:
+```bash
+sudo ausearch -m AVC -ts recent
+```
+
+2. Understand what SELinux is blocking:
+```bash
+sudo ausearch -m AVC -ts recent | audit2why
+```
+
+This will show you the specific denial and likely tell you that the port needs to be labeled.
+
+## The fix
+
+For a non-standard port like 8443, you need to add it to the appropriate SELinux port context. First, check what ports are currently allowed for your service type (assuming it's a web service):
+
+```bash
+sudo semanage port -l | grep http_port_t
+```
+
+Then add port 8443 to the allowed list:
+
+```bash
+sudo semanage port -a -t http_port_t -p tcp 8443
+```
+
+If you're running a different service (not HTTP/HTTPS), replace `http_port_t` with the appropriate type for your service.
+
+## Important notes
+
+- **Never disable SELinux** - it's a critical security feature enabled by default on RHEL
+- SELinux works alongside file permissions, not instead of them
+- The fix is persistent and survives reboots
+- If you need to undo this later: `sudo semanage port -d -t http_port_t -p tcp 8443`
+
+## Alternative: If it's a different service type
+
+If `audit2why` suggests a different service type (like `http_cache_port_t` for proxies, or another type), use that instead. The audit logs will tell you exactly which type SELinux expects.
+
+The key principle: work with SELinux, not against it. Fix the specific denial by adding the proper label rather than disabling enforcement.

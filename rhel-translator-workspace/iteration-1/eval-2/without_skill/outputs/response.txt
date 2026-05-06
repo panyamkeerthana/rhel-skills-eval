@@ -1,0 +1,7 @@
+RHEL 9's default repositories only provide PHP 8.0, but you can get newer versions by using the Remi repository, which is the standard solution for installing modern PHP versions on RHEL systems.
+
+First, enable the EPEL repository and CodeReady Builder: `sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms` and `sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm`. Then install Remi's repository: `sudo dnf install https://rpms.remirepo.net/enterprise/remi-release-9.rpm`.
+
+Once Remi is installed, reset the default PHP module and enable PHP 8.2: `sudo dnf module reset php -y` followed by `sudo dnf module enable php:remi-8.2 -y`. Finally, install PHP with: `sudo dnf install php php-cli php-common` (plus any additional extensions you need like php-mysqlnd, php-curl, php-gd, etc.).
+
+If you need even newer versions like PHP 8.3 or 8.4, the same Remi repository provides them - just change the module version to `php:remi-8.3` or `php:remi-8.4` in the enable command.

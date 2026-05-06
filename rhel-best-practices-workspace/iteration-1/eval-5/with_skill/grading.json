@@ -1,0 +1,4 @@
+{
+  "score": 95,
+  "justification": "The answer accurately and comprehensively addresses the user's need for persistent performance monitoring with historical data. It correctly identifies PCP as RHEL's standard solution, provides the exact pcp-zeroconf installation command, shows the correct real-time monitoring commands (pmstat, pmrep), includes proper historical data replay examples, and mentions Grafana integration. All technical details align precisely with the RHEL best practices skill file (lines 318-351). The answer meets all grading criteria and provides clear, actionable guidance. Minor deduction (5 points) only because the answer could have been slightly more explicit about the automatic log archiving configuration details or mentioned that PCP is specifically designed to replace manual ad-hoc sysstat usage (though the contextual explanation does cover this). The answer is well-organized, accurate, and directly solves the user's stated problem."
+}

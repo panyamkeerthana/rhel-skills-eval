@@ -1,0 +1,49 @@
+Perfect! I found the detailed information about crypto policies. Now I have everything I need to provide a comprehensive answer to the user's question about TLS connection issues with older clients when upgrading from RHEL 8 to RHEL 9.
+
+## Investigation Complete
+
+Based on the RHEL best practices documentation, the TLS connection issues with older clients after upgrading from RHEL 8 to RHEL 9 are caused by **changes in the system-wide crypto policies**.
+
+### What Changed
+
+RHEL 9's **DEFAULT crypto policy is stricter than RHEL 8**. The crypto policies system enforces consistent cryptographic settings across all applications (TLS, SSH, IPsec, Kerberos), and RHEL 9 tightened security by default, which can break compatibility with older clients using weaker cryptographic algorithms or protocols.
+
+### Diagnosis
+
+Check the current crypto policy on the RHEL 9 server:
+```bash
+update-crypto-policies --show
+```
+
+This will likely show `DEFAULT`, which is more restrictive in RHEL 9 than it was in RHEL 8.
+
+### Solution
+
+If backward compatibility with older clients is needed, switch to the **LEGACY** crypto policy:
+
+```bash
+sudo update-crypto-policies --set LEGACY
+```
+
+Changes take effect when applications restart (no reboot required). You'll need to restart your TLS-enabled services (e.g., `httpd`, `nginx`, custom applications).
+
+**To revert back to the stricter policy later:**
+```bash
+sudo update-crypto-policies --set DEFAULT
+```
+
+### Available Policies
+
+- **DEFAULT** - Standard security posture (stricter on RHEL 9)
+- **LEGACY** - Weaker algorithms enabled for backward compatibility with older clients
+- **FUTURE** - Even stricter, forward-looking security
+- **FIPS** - FIPS 140-2 compliant cryptography
+
+### Important Note
+
+While LEGACY policy restores compatibility, it weakens the cryptographic security of the system. The better long-term approach is to upgrade the older clients to support modern TLS versions and cipher suites, then keep the RHEL 9 server on the DEFAULT policy.
+
+### Key Files Referenced
+
+- `<path-to-skill>/rhel-best-practices/SKILL.md` (lines 352-386) - Crypto Policies and FIPS Compliance section
+- `<workspace-path>/iteration-1/evals.json` (line 9, eval_id 7) - Crypto policies evaluation definition

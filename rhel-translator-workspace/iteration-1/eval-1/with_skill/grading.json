@@ -1,0 +1,1 @@
+{"score": 75, "justification": "The response correctly recommends RHEL System Roles with the proper installation command and lists both required roles (network and timesync). However, it fails to mention that ansible-core is available on every RHEL system, which is an important criterion for understanding why this approach is practical and readily available."}

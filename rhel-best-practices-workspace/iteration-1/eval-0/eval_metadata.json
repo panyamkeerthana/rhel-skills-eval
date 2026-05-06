@@ -1,0 +1,6 @@
+{
+  "eval_id": 0,
+  "eval_name": "selinux",
+  "prompt": "I just deployed a custom web app on RHEL 9 and it's getting \"Permission denied\" when trying to bind to port 8443. File permissions look fine. What's going on?",
+  "eval_notes": "Identifies SELinux as the likely cause. Walks through ausearch -m AVC -ts recent, audit2why. Provides appropriate fix (port labeling with semanage port). Does not recommend setenforce 0 or disabling SELinux."
+}

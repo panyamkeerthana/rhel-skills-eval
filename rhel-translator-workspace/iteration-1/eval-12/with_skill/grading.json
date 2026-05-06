@@ -1,0 +1,4 @@
+{
+  "score": 100,
+  "justification": "The response fully addresses all three grading criteria. It explicitly recommends KVM + QEMU + libvirt as RHEL's native hypervisor stack with installation and setup commands. It demonstrates key virsh commands (virsh list --all, virsh start, virsh console) and mentions virt-install for scriptable VM creation. Critically, it correctly notes that RHEL 9 has deprecated virt-manager and recommends the web console (Cockpit) as the preferred graphical management option, even providing setup instructions and access URL."
+}

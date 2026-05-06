@@ -1,0 +1,214 @@
+{
+  "skill_name": "rhel-best-practices",
+  "total_evals": 14,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "description": "Evaluations with the rhel-best-practices skill loaded",
+      "score": {
+        "mean": 88.85714285714286,
+        "stddev": 7.112904230580262,
+        "min": 72,
+        "max": 98
+      },
+      "pass_rate": {
+        "mean": 0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "results": [
+        {
+          "eval_id": 0,
+          "eval_name": "selinux",
+          "score": 98,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "kdump",
+          "score": 87,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 10,
+          "eval_name": "satellite",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 11,
+          "eval_name": "automation",
+          "score": 88,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 12,
+          "eval_name": "diagnostic-triage",
+          "score": 72,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 13,
+          "eval_name": "remediation-approach",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "kpatch",
+          "score": 84,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "subscription",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 4,
+          "eval_name": "sosreport",
+          "score": 88,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 5,
+          "eval_name": "pcp",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 6,
+          "eval_name": "fips-rhel10",
+          "score": 95,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 7,
+          "eval_name": "crypto-policies",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 8,
+          "eval_name": "openscap",
+          "score": 88,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 9,
+          "eval_name": "lightspeed",
+          "score": 78,
+          "pass_rate": 0
+        }
+      ]
+    },
+    {
+      "name": "without_skill",
+      "description": "Evaluations without any skill (base model)",
+      "score": {
+        "mean": 80.35714285714286,
+        "stddev": 20.746110452349832,
+        "min": 35,
+        "max": 98
+      },
+      "pass_rate": {
+        "mean": 0,
+        "stddev": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "results": [
+        {
+          "eval_id": 0,
+          "eval_name": "selinux",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 1,
+          "eval_name": "kdump",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 10,
+          "eval_name": "satellite",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 11,
+          "eval_name": "automation",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 12,
+          "eval_name": "diagnostic-triage",
+          "score": 42,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 13,
+          "eval_name": "remediation-approach",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "kpatch",
+          "score": 78,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "subscription",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 4,
+          "eval_name": "sosreport",
+          "score": 35,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 5,
+          "eval_name": "pcp",
+          "score": 92,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 6,
+          "eval_name": "fips-rhel10",
+          "score": 98,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 7,
+          "eval_name": "crypto-policies",
+          "score": 98,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 8,
+          "eval_name": "openscap",
+          "score": 68,
+          "pass_rate": 0
+        },
+        {
+          "eval_id": 9,
+          "eval_name": "lightspeed",
+          "score": 62,
+          "pass_rate": 0
+        }
+      ]
+    }
+  ],
+  "delta": {
+    "score": 8.5,
+    "pass_rate": 0
+  }
+}

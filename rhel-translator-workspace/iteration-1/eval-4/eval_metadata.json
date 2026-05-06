@@ -1,0 +1,6 @@
+{
+  "eval_id": 4,
+  "eval_name": "firewall-networking",
+  "prompt": "I need to open port 443 and set a static IP on my RHEL server.",
+  "eval_notes": "If RHEL version is unspecified, detects via MCP or asks \u2014 the answer differs by version. For the firewall: uses firewall-cmd (not ufw or raw iptables). For the static IP: uses nmcli (not /etc/network/interfaces or netplan). If on RHEL 9: notes keyfile is the default connection format."
+}

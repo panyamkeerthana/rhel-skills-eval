@@ -1,0 +1,4 @@
+{
+  "score": 92,
+  "justification": "The answer correctly identifies kdump as the primary diagnostic tool, provides accurate commands to check vmcore status and location (/var/crash/), explains crash utility usage with appropriate commands (bt, log, ps, sys), covers kernel-debuginfo installation, addresses RHEL version differences (7-8 vs 9+ crashkernel handling), and recommends proper escalation via Red Hat Support with sosreport. The technical details are accurate and the procedural flow is logical. Minor deductions for not explicitly mentioning serial console or hardware-level logs, and the answer's reference to \"complete RHEL best practices documentation\" when this should be baseline knowledge creates slight uncertainty about source. However, the content itself is comprehensive, accurate, and addresses all specified grading criteria effectively."
+}

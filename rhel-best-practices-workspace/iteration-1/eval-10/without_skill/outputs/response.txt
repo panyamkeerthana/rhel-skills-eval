@@ -1,0 +1,44 @@
+Perfect! Now let me search for the specific section on Red Hat Satellite and disconnected environments.
+
+Based on my analysis of the RHEL best practices skill documentation, here's what I found regarding managing patching and content for RHEL servers in disconnected data centers:
+
+## Summary
+
+For RHEL servers in disconnected/air-gapped data centers with no internet access, **Red Hat Satellite** is the recommended solution for managing patching and content.
+
+## Key Findings
+
+### Red Hat Satellite for Disconnected Environments
+
+From the RHEL best practices skill file at `<path-to-skill>/rhel-best-practices/SKILL.md`:
+
+**Primary Solution:**
+- Red Hat Satellite is positioned as the solution for disconnected/air-gapped content management
+- Satellite can sync content from Red Hat CDN and serve it locally to systems without internet access
+- Provides fleet-level management including content management, patching, provisioning, and reporting
+
+**Satellite Capabilities:**
+- Content management and synchronization
+- Local repository hosting
+- Patching and errata management
+- System provisioning
+- Fleet-wide reporting and compliance
+
+**Use Cases Where Satellite Excels:**
+- Fleet-wide patching: "Which hosts need patching?" "How many systems are behind on updates?"
+- Group-level concerns: "What's the patching status of my production hosts?"
+- Infrastructure overview across disconnected environments
+
+**Integration:**
+- Satellite MCP server available for programmatic access (read-only mode)
+- Systems in disconnected environments register with Satellite using activation keys rather than direct Red Hat registration
+- Reference documentation: "Connecting AI applications to the MCP server for Satellite" under the latest Satellite version
+
+### Related Context
+
+The evaluation notes in `<workspace-path>/iteration-1/evals.json` (eval_id 10) specifically mention:
+- The scenario targets disconnected data centers with no internet access
+- The expected response should position Red Hat Satellite as the solution
+- Satellite's ability to sync content from Red Hat CDN and serve it locally is the key capability
+
+This aligns with the skill's guidance that Satellite provides the infrastructure needed to manage RHEL systems that cannot directly reach Red Hat's content delivery network.

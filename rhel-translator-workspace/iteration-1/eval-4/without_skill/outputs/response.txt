@@ -1,0 +1,7 @@
+I'll help you open port 443 and set a static IP on your RHEL server.
+
+To open port 443 (HTTPS), you'll need to use firewalld. Run `sudo firewall-cmd --permanent --add-port=443/tcp` to add the port permanently, then `sudo firewall-cmd --reload` to apply the changes. You can verify with `sudo firewall-cmd --list-ports`.
+
+For setting a static IP, you'll need to edit the network configuration. On RHEL 8 and later, use NetworkManager with `nmcli`. First, identify your connection with `nmcli con show`, then configure the static IP with commands like `nmcli con mod <connection-name> ipv4.addresses <IP>/<prefix>`, `nmcli con mod <connection-name> ipv4.gateway <gateway>`, `nmcli con mod <connection-name> ipv4.dns <dns-server>`, and `nmcli con mod <connection-name> ipv4.method manual`. Finally, restart the connection with `nmcli con down <connection-name> && nmcli con up <connection-name>`.
+
+Alternatively, on older RHEL versions or if you prefer manual configuration, you can edit `/etc/sysconfig/network-scripts/ifcfg-<interface>` and set BOOTPROTO=static along with IPADDR, NETMASK, GATEWAY, and DNS entries, then restart the network service.

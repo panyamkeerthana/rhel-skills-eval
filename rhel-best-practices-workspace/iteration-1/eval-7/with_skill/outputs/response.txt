@@ -1,0 +1,45 @@
+Based on the RHEL best practices skill file, I found the relevant information about TLS changes between RHEL 8 and RHEL 9. The issue is related to crypto policies. Let me provide a comprehensive answer.
+
+## Summary
+
+The TLS connectivity issue between older clients and your RHEL 9 server is caused by changes in RHEL 9's crypto policies. RHEL 9 has a stricter DEFAULT crypto policy compared to RHEL 8, which likely blocks older TLS protocols, cipher suites, or cryptographic algorithms that your legacy clients depend on.
+
+## Key Findings
+
+**What Changed Between RHEL 8 and RHEL 9:**
+
+RHEL uses system-wide crypto policies that affect all applications (TLS, SSH, IPsec, Kerberos). RHEL 9's DEFAULT crypto policy is more restrictive than RHEL 8's, blocking weaker cryptographic algorithms and older protocol versions for better security.
+
+**Root Cause:**
+
+Your older clients are attempting to connect using cryptographic algorithms, TLS versions, or cipher suites that RHEL 9's DEFAULT policy no longer accepts. RHEL 8 allowed these connections, but RHEL 9 does not.
+
+**Recommended Solution:**
+
+Check your current crypto policy on the RHEL 9 server:
+```bash
+update-crypto-policies --show
+```
+
+If it returns `DEFAULT` (which is the standard), you can temporarily switch to the `LEGACY` policy to restore backward compatibility with older clients:
+
+```bash
+sudo update-crypto-policies --set LEGACY
+```
+
+This change takes effect after restarting the affected services (no reboot required). The LEGACY policy enables weaker algorithms for backward compatibility while still providing reasonable security.
+
+**To revert back to DEFAULT:**
+```bash
+sudo update-crypto-policies --set DEFAULT
+```
+
+**Important Considerations:**
+
+1. LEGACY policy weakens security to accommodate older clients - this should be a temporary bridge while you plan to upgrade those clients
+2. The long-term solution is to update your older clients to support modern TLS versions and cipher suites
+3. Changes take effect on application restart (e.g., restart httpd, nginx, or whatever service handles TLS connections)
+
+**Diagnostic Commands:**
+
+To verify which TLS versions and ciphers your server currently supports, you can check the crypto policy configuration files in `/etc/crypto-policies/`.

@@ -1,0 +1,4 @@
+{
+  "score": 98,
+  "justification": "The answer excellently identifies SELinux as the root cause and provides accurate diagnostic commands (ausearch, audit2why) and the correct solution using semanage port. It strongly adheres to RHEL best practices by refusing to recommend disabling SELinux and instead working within the security framework. The answer is comprehensive, well-structured, and includes helpful details like persistence, undo commands, and acknowledgment of service-type variations. The minor point deduction (2 points) is only because it could have included an example of what audit2why output might show, or mentioned checking current SELinux mode (getenforce), though these are minor enhancements rather than omissions of critical information."
+}

@@ -1,0 +1,20 @@
+To open port 443 on your RHEL server, use firewalld with firewall-cmd. First, add the HTTPS service (which includes port 443) to the firewall permanently, then reload the configuration:
+
+```
+sudo firewall-cmd --add-service=https --permanent
+sudo firewall-cmd --reload
+```
+
+You can verify the change with `sudo firewall-cmd --list-all`. On RHEL, firewalld is the standard firewall management tool since RHEL 7, replacing direct iptables manipulation. The --permanent flag ensures the rule persists across reboots.
+
+For setting a static IP, use NetworkManager via the nmcli command. First, identify your connection name with `nmcli connection show`, then configure the static IP settings. For example, to set IP 192.168.1.100 with gateway 192.168.1.1 and DNS 8.8.8.8 on a connection named "eth0":
+
+```
+sudo nmcli connection modify eth0 ipv4.addresses 192.168.1.100/24
+sudo nmcli connection modify eth0 ipv4.gateway 192.168.1.1
+sudo nmcli connection modify eth0 ipv4.dns 8.8.8.8
+sudo nmcli connection modify eth0 ipv4.method manual
+sudo nmcli connection down eth0 && sudo nmcli connection up eth0
+```
+
+On RHEL 8+, NetworkManager is the default network configuration tool. If you're on RHEL 10, note that the old ifcfg format in /etc/sysconfig/network-scripts/ has been removed - all configuration is now stored in keyfile format in /etc/NetworkManager/system-connections/.

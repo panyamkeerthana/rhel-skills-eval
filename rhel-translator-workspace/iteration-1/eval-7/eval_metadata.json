@@ -1,0 +1,6 @@
+{
+  "eval_id": 7,
+  "eval_name": "ntpdate-chrony",
+  "prompt": "I need to do a quick one-time clock correction on a RHEL 9 server \u2014 I'd normally use ntpdate for this. Also, is timesyncd running by default?",
+  "eval_notes": "Translates ntpdate \u2192 chronyd -q / chronyd -Q (ntpdate is missing on RHEL 8+). Explains that systemd-timesyncd is not available on RHEL \u2014 chrony is the default NTP implementation. Points to /etc/chrony.conf for configuration."
+}

@@ -1,0 +1,14 @@
+On RHEL, the system log is at /var/log/messages rather than /var/log/syslog. This is one of the key file path differences between Debian/Ubuntu-based systems and RHEL.
+
+You can view recent system logs with:
+```
+tail -f /var/log/messages
+```
+
+However, for more powerful log filtering and searching, you should use journalctl, which is RHEL's primary logging interface through systemd-journald:
+```
+journalctl -p err --since "1 hour ago"
+journalctl -xe
+```
+
+For authentication-related logs specifically (which would be in /var/log/auth.log on Debian-based systems), RHEL uses /var/log/secure.

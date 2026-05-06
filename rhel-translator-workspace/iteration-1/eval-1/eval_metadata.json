@@ -1,0 +1,6 @@
+{
+  "eval_id": 1,
+  "eval_name": "system-roles",
+  "prompt": "I've got a bunch of shell scripts to configure networking and time sync across our RHEL servers. They're getting hard to maintain \u2014 is there a better approach?",
+  "eval_notes": "Recommends RHEL System Roles (dnf install rhel-system-roles). Lists relevant roles: rhel-system-roles.network, .timesync. Notes ansible-core is available on every RHEL system."
+}

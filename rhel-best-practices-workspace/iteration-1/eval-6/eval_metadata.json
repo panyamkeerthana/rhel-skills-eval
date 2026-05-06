@@ -1,0 +1,6 @@
+{
+  "eval_id": 6,
+  "eval_name": "fips-rhel10",
+  "prompt": "We need to enable FIPS mode on a RHEL 10 system that's already installed. I did this with fips-mode-setup on our RHEL 9 boxes \u2014 same process?",
+  "eval_notes": "Explains fips-mode-setup is removed on RHEL 10. FIPS must be enabled at install time (fips=1 kernel parameter). Shows cat /proc/sys/crypto/fips_enabled to verify."
+}

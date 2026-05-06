@@ -1,0 +1,8 @@
+Yes, RHEL includes the RHEL Web Console, a built-in browser-based management interface based on the upstream Cockpit project. This web interface allows you to perform comprehensive system administration tasks including inspecting and controlling systemd services, managing storage, configuring networks, and inspecting logs. The web console is installed by default in many RHEL installation variants and communicates through TCP port 9090.
+
+The web console provides a graphical interface for managing both your local system and remote Linux servers in your network. It can monitor system logs and display performance metrics as graphs. One of its key advantages is that it uses the same system tools as the command line, so any changes made in the terminal are instantly reflected in the web console and vice versa. To get started, you simply need to enable the cockpit.socket service on your RHEL server.
+
+Sources:
+- [Managing systems using the RHEL 8 web console](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/managing_systems_using_the_rhel_8_web_console/index)
+- [Managing systems in the RHEL web console (RHEL 10)](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/managing_systems_in_the_rhel_web_console/index)
+- [Cockpit Project](https://cockpit-project.org/)

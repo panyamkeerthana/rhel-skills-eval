@@ -1,0 +1,4 @@
+{
+  "score": 92,
+  "justification": "The answer correctly identifies the recommended approach (moving to Ansible with RHEL System Roles) and addresses all key grading criteria: recommends deterministic automation, points to ansible-core and rhel-system-roles as the foundation, and mentions Ansible Automation Platform for enterprise governance/RBAC needs. The explanation of why this is better than shell scripts is clear and compelling. The answer includes practical implementation guidance. The only minor consideration is that for baseline knowledge evaluation, the answer is slightly more comprehensive than strictly necessary, but this is not a deficiency—all information provided is accurate and relevant. No inaccuracies or significant omissions identified."
+}

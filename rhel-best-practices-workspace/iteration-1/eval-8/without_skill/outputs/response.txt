@@ -1,0 +1,51 @@
+Based on my baseline knowledge of RHEL security scanning, here's how to run a CIS benchmark scan on RHEL 9 servers:
+
+## Using OpenSCAP (Recommended Built-in Tool)
+
+RHEL 9 includes OpenSCAP, which provides CIS benchmark scanning capabilities:
+
+### 1. Install Required Packages
+```bash
+sudo dnf install -y openscap-scanner scap-security-guide
+```
+
+### 2. Locate CIS Profile
+The SCAP Security Guide includes CIS benchmark profiles. Find available profiles:
+```bash
+oscap info /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
+```
+
+Look for profiles with "cis" in the name, such as:
+- `xccdf_org.ssgproject.content_profile_cis`
+- `xccdf_org.ssgproject.content_profile_cis_server_l1`
+- `xccdf_org.ssgproject.content_profile_cis_workstation_l1`
+
+### 3. Run the CIS Scan
+```bash
+sudo oscap xccdf eval \
+  --profile xccdf_org.ssgproject.content_profile_cis \
+  --results /tmp/cis-scan-results.xml \
+  --report /tmp/cis-scan-report.html \
+  /usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml
+```
+
+### 4. Review Results
+- HTML report: `/tmp/cis-scan-report.html` (human-readable)
+- XML results: `/tmp/cis-scan-results.xml` (machine-readable)
+
+## Alternative: Using CIS-CAT Tool
+
+CIS also provides their own assessment tool (CIS-CAT), though it requires downloading from the CIS website:
+
+1. Download CIS-CAT Pro or Lite from CIS SecureSuite
+2. Extract and run according to CIS documentation
+3. CIS-CAT provides official CIS benchmarks but requires membership for Pro version
+
+## Key Considerations
+
+- **Level 1 vs Level 2**: CIS benchmarks have different levels. Level 1 is more permissive; Level 2 is stricter and may impact functionality
+- **Baseline vs Remediation**: Initial scans establish baseline; don't automatically remediate without testing
+- **Custom Requirements**: You may need to customize based on your environment's specific needs
+- **Regular Scanning**: Run scans regularly (monthly/quarterly) to maintain compliance
+
+The OpenSCAP approach is the most straightforward for RHEL environments as it's Red Hat's supported solution and comes pre-configured with CIS profiles.

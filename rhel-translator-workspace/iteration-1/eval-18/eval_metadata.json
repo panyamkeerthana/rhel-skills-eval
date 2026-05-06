@@ -1,0 +1,6 @@
+{
+  "eval_id": 18,
+  "eval_name": "convert2rhel",
+  "prompt": "We have a bunch of CentOS Linux 7 servers we need to move to RHEL before they're completely unsupported. Is there a way to do this without rebuilding them?",
+  "eval_notes": "Recommends Convert2RHEL for in-place conversion."
+}

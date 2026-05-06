@@ -1,0 +1,70 @@
+Based on the RHEL best practices skill file, I can provide you with a comprehensive answer to your question about running semanage on 40 servers through the MCP.
+
+## Answer
+
+**No, you should not run semanage directly on all 40 servers through the MCP.** Here's why and what Red Hat recommends instead:
+
+### Why Direct Execution Isn't Recommended
+
+According to RHEL best practices, the skill operates as an **advisor** — it diagnoses problems and recommends solutions, but does not direct AI agents to make ad-hoc system changes. SELinux policy modifications using `semanage` are **system modifications**, not diagnostic actions.
+
+The key principle from the RHEL best practices is:
+
+> **System modifications** — commands that change configuration, enable services, set kernel parameters, modify SELinux policy, or alter firewall rules — should be presented as *what needs to change*, not as steps for the AI agent to execute. Do not proactively execute system-modifying commands through MCP tools, shell access, or any other path unless the user explicitly requests it.
+
+### What Red Hat Recommends for Multi-System SELinux Changes
+
+For applying SELinux policy fixes across multiple servers, Red Hat recommends **deterministic automation**:
+
+1. **Use Ansible for fleet-wide remediation**: Every RHEL system has access to `ansible-core` and the `rhel-system-roles` package. For SELinux changes at scale:
+   - Use the `rhel-system-roles.selinux` role for declarative SELinux management
+   - Create a playbook that applies the needed policy changes consistently
+   - This provides repeatable, auditable outcomes
+
+2. **If you have Ansible Automation Platform (AAP)**: The AAP MCP server (Technology Preview in AAP 2.6+) provides a governance-first interface where automation operates within RBAC boundaries and provides full audit trails.
+
+### The Correct Workflow
+
+1. **Diagnose the issue on one system first**:
+   - Check for AVC denials: `sudo ausearch -m AVC -ts recent`
+   - Understand the denial: `sudo ausearch -m AVC -ts recent | audit2why`
+   - Determine the targeted fix (file context, boolean, port label, or custom module)
+
+2. **Apply the fix to one system** and verify it resolves the problem
+
+3. **Automate the fix across the fleet**:
+   - Create an Ansible playbook using `rhel-system-roles.selinux`
+   - Or create a job template in AAP if you're using it
+   - Apply the change deterministically across all 40 servers
+
+### Example Ansible Approach
+
+```yaml
+---
+- name: Fix SELinux policy across fleet
+  hosts: all
+  become: true
+  vars:
+    selinux_booleans:
+      - name: httpd_can_network_connect
+        state: on
+        persistent: yes
+  roles:
+    - rhel-system-roles.selinux
+```
+
+This approach ensures:
+- Consistent application across all systems
+- Audit trail of what changed
+- Repeatability for future systems
+- Rollback capability if needed
+
+### When MCP Is Appropriate
+
+The Linux MCP Server is excellent for **diagnostic actions** on SELinux:
+- Reading system state
+- Checking for AVC denials
+- Understanding the current policy
+- Investigating what's wrong
+
+But for modifications like `semanage`, use proper automation tooling instead of ad-hoc MCP commands.

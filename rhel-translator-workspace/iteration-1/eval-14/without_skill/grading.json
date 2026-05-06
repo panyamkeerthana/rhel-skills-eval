@@ -1,0 +1,4 @@
+{
+  "score": 95,
+  "justification": "Response excellently addresses both grading criteria. It explicitly recommends SSSD combined with realm join <domain>, providing the full implementation command and explaining the benefits. It also clearly mentions authselect for managing PAM configuration on RHEL 8+, noting that it replaces authconfig and is automatically configured during realm join. The response goes beyond minimum requirements by including verification commands, user access control options, and support across multiple RHEL versions. Minor points deducted only because more detailed discussion of authselect configuration options or troubleshooting could have been included."
+}

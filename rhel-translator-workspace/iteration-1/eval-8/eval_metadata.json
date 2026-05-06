@@ -1,0 +1,6 @@
+{
+  "eval_id": 8,
+  "eval_name": "apache-httpd",
+  "prompt": "I'm setting up Apache on RHEL 9 but the config files aren't in /etc/apache2/ and a2ensite doesn't exist. How does Apache work on RHEL?",
+  "eval_notes": "Translates /etc/apache2/ \u2192 /etc/httpd/, a2ensite/a2dissite \u2192 .conf files in /etc/httpd/conf.d/. Notes package/service name is httpd, not apache2. Uses 'Apache HTTP Server' as proper name."
+}

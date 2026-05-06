@@ -1,0 +1,7 @@
+Yes, RHEL provides the tuned daemon which offers system-wide performance profiles that automatically apply optimized settings for different workload types. Instead of manually adjusting individual sysctl parameters, you can select pre-configured profiles that bundle together kernel parameters, CPU governor settings, disk I/O schedulers, and other system settings.
+
+For a latency-sensitive database workload, you should use the "latency-performance" profile. You can activate it by running "tuned-adm profile latency-performance" as root. This profile focuses on minimizing latency by disabling power-saving features, setting the CPU governor to performance mode, and tuning various kernel parameters for low-latency operations.
+
+You can verify the active profile with "tuned-adm active" and list all available profiles with "tuned-adm list". Other database-relevant profiles include "throughput-performance" (for high-throughput workloads) and "network-latency" (for network-sensitive applications). You can also create custom profiles by extending existing ones if your workload has specific requirements beyond the default profiles.
+
+The tuned service automatically applies and maintains these settings across reboots, making it a more manageable and reproducible approach compared to manual sysctl tuning.

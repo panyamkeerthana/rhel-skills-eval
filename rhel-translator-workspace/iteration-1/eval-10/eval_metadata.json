@@ -1,0 +1,6 @@
+{
+  "eval_id": 10,
+  "eval_name": "xorg-wayland",
+  "prompt": "I installed RHEL 10 and Xorg isn't starting. I need X11 for a legacy visualization app.",
+  "eval_notes": "Explains RHEL 10 removed the Xorg server entirely. X11 apps still work through XWayland. Shows echo $XDG_SESSION_TYPE."
+}

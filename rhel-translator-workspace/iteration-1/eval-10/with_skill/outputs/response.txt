@@ -1,0 +1,5 @@
+RHEL 10 removed the Xorg server entirely. X11 applications still run through XWayland (an X server running on top of Wayland), which is included and enabled by default. Your legacy visualization app should work without any changes - XWayland provides transparent compatibility for X11 applications.
+
+To verify XWayland is available, check that the xorg-x11-server-Xwayland package is installed: `dnf list installed | grep -i xwayland`. When you launch your X11 application, it will automatically use XWayland. You can confirm this by running `echo $XDG_SESSION_TYPE` (which will show "wayland" as the session type) while your X11 app runs successfully in that session.
+
+If you need to troubleshoot, check the journal for XWayland messages with `journalctl | grep -i xwayland` or review the Wayland compositor logs. The transition should be seamless - modern X11 applications have worked under XWayland for years without requiring modification.

@@ -1,0 +1,5 @@
+Yes, you can migrate CentOS Linux 7 servers to RHEL without rebuilding them using Convert2RHEL. This tool performs an in-place conversion that transforms your existing CentOS Linux 7 installation into a fully supported RHEL system. The conversion preserves your configurations, applications, and data while replacing the distribution packages with RHEL equivalents.
+
+Before starting the conversion, you should back up your systems using ReaR (Relax-and-Recover), LVM snapshots, or VM snapshots. The convert2rhel tool will handle the package replacements and system registration, but you'll need a valid RHEL subscription for each server. After conversion, your servers will receive official Red Hat support and security updates through the standard RHEL channels using subscription-manager and dnf.
+
+The Convert2RHEL utility is specifically designed for migrations from CentOS Linux, Oracle Linux, and Amazon Linux 2 to RHEL. It automates the complex process of replacing distribution-specific packages while maintaining system stability, making it the recommended approach for CentOS Linux 7 servers approaching end of life.

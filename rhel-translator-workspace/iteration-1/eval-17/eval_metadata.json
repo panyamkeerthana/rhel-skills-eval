@@ -1,0 +1,6 @@
+{
+  "eval_id": 17,
+  "eval_name": "leapp-upgrade",
+  "prompt": "I need to upgrade about 50 servers from RHEL 8 to RHEL 9. What's the in-place upgrade process?",
+  "eval_notes": "Recommends Leapp. Emphasizes leapp preupgrade first and resolving all inhibitors. Recommends backup (ReaR, LVM snapshot, or VM snapshot) before upgrading."
+}

@@ -1,0 +1,104 @@
+Based on the RHEL best practices skill file, here's comprehensive guidance for opening a support case with Red Hat about a recurring crash on your RHEL 9 server:
+
+## Diagnostic Data to Gather
+
+### 1. **Generate a sosreport** (Primary requirement)
+The most important step is to collect comprehensive system data using sosreport:
+
+```bash
+sudo sos report
+```
+
+This creates an archive in `/var/tmp/sosreport-*.tar.xz` containing configuration files, logs, and system data that Red Hat Support needs for diagnosis. For non-interactive mode, use:
+
+```bash
+sudo sos report --batch
+```
+
+If you need to obfuscate sensitive information like hostnames and IP addresses:
+
+```bash
+sudo sos report --clean
+```
+
+### 2. **Collect vmcore files** (Critical for crash analysis)
+Since you're experiencing recurring crashes, check if kdump captured memory dumps:
+
+```bash
+ls -la /var/crash/
+```
+
+Each crash should have a directory with a timestamp containing a `vmcore` file. These are **critical** for diagnosing kernel panics. Red Hat Support will need these files to identify the root cause.
+
+**Verify kdump is configured correctly:**
+
+```bash
+systemctl status kdump
+cat /proc/cmdline | grep crashkernel
+```
+
+On RHEL 9, kdump should be active and the crashkernel parameter should be set (RHEL 9 handles this automatically via the kexec-tools package - note that `crashkernel=auto` is not supported on RHEL 9).
+
+### 3. **Gather recent system logs**
+Check for relevant error messages leading up to the crashes:
+
+```bash
+sudo journalctl -p err -b     # Current boot errors
+sudo journalctl -p err -b -1  # Previous boot errors
+```
+
+### 4. **Document the crash pattern**
+Gather details about:
+- When the crashes occur (time of day, frequency)
+- What workload was running
+- Any recent changes (updates, configuration changes, new applications)
+- Error messages displayed during or after crashes
+- Whether the system reboots automatically or requires manual intervention
+
+### 5. **Check subscription status**
+Verify your system is properly registered:
+
+```bash
+sudo subscription-manager identity
+sudo subscription-manager status
+```
+
+## Sending Data to Red Hat Support
+
+### Opening the Case
+
+1. **Go to the Red Hat Customer Portal**: https://access.redhat.com/support/cases
+
+2. **Create a new support case** with:
+   - Clear description of the recurring crash
+   - Frequency and pattern
+   - Business impact and severity
+   - Recent changes or triggers you've identified
+
+3. **Attach the sosreport archive** directly through the case attachments interface in the Customer Portal
+
+4. **If vmcore files are present**, mention them in the case description. These files can be large, so:
+   - For smaller vmcores (< 1GB), attach directly to the case
+   - For larger vmcores, Red Hat Support may provide an FTP upload link
+   - Alternatively, you can perform initial analysis with the `crash` utility and share the output:
+
+```bash
+sudo dnf install crash kernel-debuginfo
+sudo crash /usr/lib/debug/lib/modules/$(uname -r)/vmlinux /var/crash/<timestamp>/vmcore
+```
+
+Inside the `crash` utility, run: `bt` (backtrace), `log` (kernel log), `ps` (process list), and `sys` (system info), then share the output with Support.
+
+### Additional Tools
+
+**Red Hat's Kdump Helper** (https://access.redhat.com/labs/kdumphelper/) can assist with kdump configuration if you need to ensure crashes are being captured correctly going forward.
+
+## Key Points
+
+- **sosreport is mandatory** - This is the first thing Red Hat Support will request
+- **vmcore files are critical for crash analysis** - These provide the memory state at the time of the kernel panic
+- The newer `sos report` command (two words) is used on RHEL 8+, not the legacy `sosreport` (one word)
+- Attach files through the Customer Portal case interface - the `redhat-support-tool` command-line utility is deprecated in RHEL 8 and removed in RHEL 9+
+- Include subscription details to ensure Support can verify your entitlement
+
+With the sosreport, vmcore files, and crash pattern documentation, Red Hat Support will have what they need to diagnose the root cause of your recurring crashes.

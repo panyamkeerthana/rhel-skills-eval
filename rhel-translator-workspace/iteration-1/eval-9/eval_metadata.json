@@ -1,0 +1,6 @@
+{
+  "eval_id": 9,
+  "eval_name": "web-console",
+  "prompt": "I need a browser-based way to manage a RHEL server \u2014 check services, view logs, manage storage. Is there something built in?",
+  "eval_notes": "Recommends the web console (not 'Cockpit' in user-facing text). Shows setup commands (dnf install cockpit, systemctl enable --now cockpit.socket). Notes access at port 9090."
+}

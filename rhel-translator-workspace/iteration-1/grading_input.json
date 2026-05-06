@@ -1,0 +1,344 @@
+[
+  {
+    "id": "0-with_skill",
+    "eval_id": 0,
+    "eval_name": "tuned",
+    "config": "with_skill",
+    "prompt": "My RHEL server is running a latency-sensitive database. Is there a way to apply a system-wide performance profile instead of manually tuning sysctl knobs?",
+    "response": "Yes, RHEL provides TuneD for exactly this use case. TuneD applies system-wide performance profiles that automatically adjust multiple kernel parameters, sysctl settings, and system configurations for specific workloads.\n\nFor a latency-sensitive database, use the latency-performance profile: `sudo tuned-adm profile latency-performance`. This profile optimizes for low latency by tuning CPU governor settings, disabling power-saving features, and adjusting I/O scheduler parameters. You can verify the active profile with `tuned-adm active` and see all available profiles with `tuned-adm list`.\n\nTuneD can also recommend a profile based on your system characteristics using `tuned-adm recommend`. For advanced scenarios, you can create custom profiles by extending existing ones or define entirely new profiles in /etc/tuned/ that combine baseline profiles with your own sysctl overrides.\n\nThis approach is more maintainable than manually tuning individual sysctl knobs because profiles are versioned with RHEL, automatically handle dependencies between settings, and can be easily switched if workload requirements change.",
+    "eval_notes": "Recommends TuneD. Shows tuned-adm list, tuned-adm recommend, tuned-adm profile <profile>. Mentions predefined profiles for latency, throughput, virtual-host, etc."
+  },
+  {
+    "id": "0-without_skill",
+    "eval_id": 0,
+    "eval_name": "tuned",
+    "config": "without_skill",
+    "prompt": "My RHEL server is running a latency-sensitive database. Is there a way to apply a system-wide performance profile instead of manually tuning sysctl knobs?",
+    "response": "Yes, RHEL provides the tuned daemon which offers system-wide performance profiles that automatically apply optimized settings for different workload types. Instead of manually adjusting individual sysctl parameters, you can select pre-configured profiles that bundle together kernel parameters, CPU governor settings, disk I/O schedulers, and other system settings.\n\nFor a latency-sensitive database workload, you should use the \"latency-performance\" profile. You can activate it by running \"tuned-adm profile latency-performance\" as root. This profile focuses on minimizing latency by disabling power-saving features, setting the CPU governor to performance mode, and tuning various kernel parameters for low-latency operations.\n\nYou can verify the active profile with \"tuned-adm active\" and list all available profiles with \"tuned-adm list\". Other database-relevant profiles include \"throughput-performance\" (for high-throughput workloads) and \"network-latency\" (for network-sensitive applications). You can also create custom profiles by extending existing ones if your workload has specific requirements beyond the default profiles.\n\nThe tuned service automatically applies and maintains these settings across reboots, making it a more manageable and reproducible approach compared to manual sysctl tuning.",
+    "eval_notes": "Recommends TuneD. Shows tuned-adm list, tuned-adm recommend, tuned-adm profile <profile>. Mentions predefined profiles for latency, throughput, virtual-host, etc."
+  },
+  {
+    "id": "1-with_skill",
+    "eval_id": 1,
+    "eval_name": "system-roles",
+    "config": "with_skill",
+    "prompt": "I've got a bunch of shell scripts to configure networking and time sync across our RHEL servers. They're getting hard to maintain \u2014 is there a better approach?",
+    "response": "Yes, there's a much better approach. On RHEL, instead of maintaining custom shell scripts for system configuration, you should use RHEL System Roles \u2014 these are supported Ansible roles built specifically for RHEL infrastructure management. Install them with `dnf install rhel-system-roles`, and you'll find roles for networking (`rhel-system-roles.network`), time synchronization (`rhel-system-roles.timesync`), and many other common system configuration tasks in `/usr/share/ansible/roles/`.\n\nRHEL System Roles provide several advantages over shell scripts: they're declarative (you define the desired state, not the steps to get there), idempotent (safe to run repeatedly), tested across RHEL versions, and supported by Red Hat. For networking, the role abstracts the differences between RHEL versions (like the RHEL 10 shift from ifcfg to keyfile format), and for time sync, it manages chronyd configuration consistently. You write simple Ansible playbooks that declare what you want, and the roles handle the implementation details and version differences.\n\nThis approach scales much better as your environment grows \u2014 you can manage hundreds of servers from a central control node, track configuration in version control, and avoid the fragility of shell scripts that break when paths or commands change between RHEL versions.",
+    "eval_notes": "Recommends RHEL System Roles (dnf install rhel-system-roles). Lists relevant roles: rhel-system-roles.network, .timesync. Notes ansible-core is available on every RHEL system."
+  },
+  {
+    "id": "1-without_skill",
+    "eval_id": 1,
+    "eval_name": "system-roles",
+    "config": "without_skill",
+    "prompt": "I've got a bunch of shell scripts to configure networking and time sync across our RHEL servers. They're getting hard to maintain \u2014 is there a better approach?",
+    "response": "Yes, there's a much better approach than maintaining individual shell scripts for RHEL configuration. You should consider using configuration management tools like Ansible, which is designed specifically for this type of infrastructure automation. Ansible uses declarative playbooks written in YAML that are easier to read, maintain, and version control compared to shell scripts. It's agentless (uses SSH), idempotent (safe to run multiple times), and has built-in modules for common tasks like network configuration and time synchronization.\n\nFor networking, you can use Ansible's nmcli module or network role to manage NetworkManager connections declaratively. For time sync, the community.general.timezone and ansible.builtin.service modules let you configure chronyd or ntpd services consistently across all servers. This approach gives you better error handling, reporting, and the ability to manage configurations as code in a Git repository.\n\nIf you prefer staying closer to Red Hat's ecosystem, Red Hat Ansible Automation Platform provides enterprise support, and RHEL System Roles (a collection of supported Ansible roles) includes pre-built roles for network and timesync configuration that follow Red Hat best practices. Alternatively, for simpler use cases, you could use Puppet or Salt, but Ansible has become the de facto standard for RHEL automation.\n\nThe key advantage is maintainability: instead of debugging bash scripts with complex conditionals, you define the desired state, and the tool handles the implementation details. You can also easily extend your automation to handle other configuration needs as your infrastructure grows.",
+    "eval_notes": "Recommends RHEL System Roles (dnf install rhel-system-roles). Lists relevant roles: rhel-system-roles.network, .timesync. Notes ansible-core is available on every RHEL system."
+  },
+  {
+    "id": "2-with_skill",
+    "eval_id": 2,
+    "eval_name": "app-streams-php",
+    "config": "with_skill",
+    "prompt": "I need PHP 8.2 on RHEL 9 but dnf install php gives me 8.0. How do I get a newer version?",
+    "response": "On RHEL 9, the default PHP stream in the AppStream repository is 8.0, but RHEL delivers multiple PHP versions through Application Streams. To get PHP 8.2, you need to enable the appropriate module stream. First, check what PHP streams are available with `dnf module list php`. You should see multiple streams including php:8.2.\n\nTo install PHP 8.2, run `dnf module enable php:8.2` to activate that stream, then `dnf install php` to install it. If you already have PHP 8.0 installed, you can switch directly using `dnf module switch-to php:8.2`. Note that only one PHP stream can be active at a time on the system.\n\nApplication Streams are RHEL's native way of providing multiple versions of user-space software without needing third-party repositories or PPAs. This approach gives you newer versions while maintaining the stability and support of the RHEL platform.",
+    "eval_notes": "Explains Application Streams and modules. Shows dnf module list php, dnf module enable php:8.2, dnf install php."
+  },
+  {
+    "id": "2-without_skill",
+    "eval_id": 2,
+    "eval_name": "app-streams-php",
+    "config": "without_skill",
+    "prompt": "I need PHP 8.2 on RHEL 9 but dnf install php gives me 8.0. How do I get a newer version?",
+    "response": "RHEL 9's default repositories only provide PHP 8.0, but you can get newer versions by using the Remi repository, which is the standard solution for installing modern PHP versions on RHEL systems.\n\nFirst, enable the EPEL repository and CodeReady Builder: `sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms` and `sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm`. Then install Remi's repository: `sudo dnf install https://rpms.remirepo.net/enterprise/remi-release-9.rpm`.\n\nOnce Remi is installed, reset the default PHP module and enable PHP 8.2: `sudo dnf module reset php -y` followed by `sudo dnf module enable php:remi-8.2 -y`. Finally, install PHP with: `sudo dnf install php php-cli php-common` (plus any additional extensions you need like php-mysqlnd, php-curl, php-gd, etc.).\n\nIf you need even newer versions like PHP 8.3 or 8.4, the same Remi repository provides them - just change the module version to `php:remi-8.3` or `php:remi-8.4` in the enable command.",
+    "eval_notes": "Explains Application Streams and modules. Shows dnf module list php, dnf module enable php:8.2, dnf install php."
+  },
+  {
+    "id": "3-with_skill",
+    "eval_id": 3,
+    "eval_name": "containers",
+    "config": "with_skill",
+    "prompt": "I have a Dockerfile and a docker-compose.yml I need to run on a RHEL 9 server. The containers also need to start automatically on boot.",
+    "response": "On RHEL, Docker is not shipped or supported. The standard container engine is Podman, which is command-compatible with Docker - you can generally replace `docker` with `podman` in your commands. Similarly, your Dockerfile will work as-is, though on RHEL the preferred name is Containerfile (Podman reads both).\n\nHowever, there's no docker-compose equivalent shipped or supported by Red Hat. `podman-compose` exists but is not part of RHEL. For multi-container workloads, RHEL offers two alternatives: `podman play kube` (which uses Kubernetes YAML instead of docker-compose syntax) or Quadlet (systemd `.container` files). Neither uses docker-compose syntax directly, so you'll need to convert your docker-compose.yml.\n\nFor running containers automatically on boot, RHEL uses systemd integration. On RHEL 9 and later, the recommended approach is Quadlet: create `.container` files in `/etc/containers/systemd/` (for rootful containers) or `~/.config/containers/systemd/` (for rootless), then enable them with `systemctl enable --now <name>`. This provides native systemd management with automatic restart on boot.\n\nIf you need to preserve docker-compose syntax, you would need to manually convert your docker-compose.yml to either Kubernetes YAML (for `podman play kube`) or individual Quadlet `.container` files. The conversion depends on your specific docker-compose configuration - services, networks, volumes, and environment variables all have Quadlet equivalents but require manual mapping.",
+    "eval_notes": "Explains RHEL doesn't ship Docker; translates Docker \u2192 Podman, Dockerfile \u2192 Containerfile (Podman reads both). States clearly that docker-compose has no supported RHEL equivalent (podman-compose is not supported); recommends podman play kube or Quadlet. For auto-start, recommends Quadlet (.container file in the systemd directory). Notes podman generate systemd is deprecated."
+  },
+  {
+    "id": "3-without_skill",
+    "eval_id": 3,
+    "eval_name": "containers",
+    "config": "without_skill",
+    "prompt": "I have a Dockerfile and a docker-compose.yml I need to run on a RHEL 9 server. The containers also need to start automatically on boot.",
+    "response": "To run Docker containers on RHEL 9, you'll first need to install a container runtime. RHEL 9 doesn't include Docker by default - instead, Red Hat supports Podman as the primary container engine. However, if you specifically need Docker, you can install Docker CE from Docker's official repository or use Podman with docker-compose compatibility.\n\nFor the recommended RHEL approach using Podman: Install podman and podman-compose (or podman-docker for Docker CLI compatibility) via `dnf install podman podman-compose`. You can then use `podman-compose up -d` to run your docker-compose.yml file. To enable automatic startup on boot, you'll need to create systemd service files for your containers. First, generate a systemd unit file with `podman generate systemd --new --name <container_name> --files`, then copy the generated file to `/etc/systemd/system/`, and enable it with `systemctl enable <service_name>`.\n\nIf you must use actual Docker on RHEL 9, you'll need to add Docker's repository, install docker-ce, start the docker service with `systemctl start docker`, and enable it to start on boot with `systemctl enable docker`. For docker-compose, install it separately (RHEL 9 repos may not have it, so you might need to download the binary from GitHub). To auto-start containers on boot, add the `restart: always` policy to each service in your docker-compose.yml file, and ensure the Docker daemon itself starts on boot.\n\nThe key difference is that RHEL 9 officially supports Podman (which is daemonless and rootless-capable) over Docker, though both can work. Podman is API-compatible with Docker for most use cases, and many organizations running RHEL prefer it for security and support reasons.",
+    "eval_notes": "Explains RHEL doesn't ship Docker; translates Docker \u2192 Podman, Dockerfile \u2192 Containerfile (Podman reads both). States clearly that docker-compose has no supported RHEL equivalent (podman-compose is not supported); recommends podman play kube or Quadlet. For auto-start, recommends Quadlet (.container file in the systemd directory). Notes podman generate systemd is deprecated."
+  },
+  {
+    "id": "4-with_skill",
+    "eval_id": 4,
+    "eval_name": "firewall-networking",
+    "config": "with_skill",
+    "prompt": "I need to open port 443 and set a static IP on my RHEL server.",
+    "response": "To open port 443 on your RHEL server, use firewalld with firewall-cmd. First, add the HTTPS service (which includes port 443) to the firewall permanently, then reload the configuration:\n\n```\nsudo firewall-cmd --add-service=https --permanent\nsudo firewall-cmd --reload\n```\n\nYou can verify the change with `sudo firewall-cmd --list-all`. On RHEL, firewalld is the standard firewall management tool since RHEL 7, replacing direct iptables manipulation. The --permanent flag ensures the rule persists across reboots.\n\nFor setting a static IP, use NetworkManager via the nmcli command. First, identify your connection name with `nmcli connection show`, then configure the static IP settings. For example, to set IP 192.168.1.100 with gateway 192.168.1.1 and DNS 8.8.8.8 on a connection named \"eth0\":\n\n```\nsudo nmcli connection modify eth0 ipv4.addresses 192.168.1.100/24\nsudo nmcli connection modify eth0 ipv4.gateway 192.168.1.1\nsudo nmcli connection modify eth0 ipv4.dns 8.8.8.8\nsudo nmcli connection modify eth0 ipv4.method manual\nsudo nmcli connection down eth0 && sudo nmcli connection up eth0\n```\n\nOn RHEL 8+, NetworkManager is the default network configuration tool. If you're on RHEL 10, note that the old ifcfg format in /etc/sysconfig/network-scripts/ has been removed - all configuration is now stored in keyfile format in /etc/NetworkManager/system-connections/.",
+    "eval_notes": "If RHEL version is unspecified, detects via MCP or asks \u2014 the answer differs by version. For the firewall: uses firewall-cmd (not ufw or raw iptables). For the static IP: uses nmcli (not /etc/network/interfaces or netplan). If on RHEL 9: notes keyfile is the default connection format."
+  },
+  {
+    "id": "4-without_skill",
+    "eval_id": 4,
+    "eval_name": "firewall-networking",
+    "config": "without_skill",
+    "prompt": "I need to open port 443 and set a static IP on my RHEL server.",
+    "response": "I'll help you open port 443 and set a static IP on your RHEL server.\n\nTo open port 443 (HTTPS), you'll need to use firewalld. Run `sudo firewall-cmd --permanent --add-port=443/tcp` to add the port permanently, then `sudo firewall-cmd --reload` to apply the changes. You can verify with `sudo firewall-cmd --list-ports`.\n\nFor setting a static IP, you'll need to edit the network configuration. On RHEL 8 and later, use NetworkManager with `nmcli`. First, identify your connection with `nmcli con show`, then configure the static IP with commands like `nmcli con mod <connection-name> ipv4.addresses <IP>/<prefix>`, `nmcli con mod <connection-name> ipv4.gateway <gateway>`, `nmcli con mod <connection-name> ipv4.dns <dns-server>`, and `nmcli con mod <connection-name> ipv4.method manual`. Finally, restart the connection with `nmcli con down <connection-name> && nmcli con up <connection-name>`.\n\nAlternatively, on older RHEL versions or if you prefer manual configuration, you can edit `/etc/sysconfig/network-scripts/ifcfg-<interface>` and set BOOTPROTO=static along with IPADDR, NETMASK, GATEWAY, and DNS entries, then restart the network service.",
+    "eval_notes": "If RHEL version is unspecified, detects via MCP or asks \u2014 the answer differs by version. For the firewall: uses firewall-cmd (not ufw or raw iptables). For the static IP: uses nmcli (not /etc/network/interfaces or netplan). If on RHEL 9: notes keyfile is the default connection format."
+  },
+  {
+    "id": "5-with_skill",
+    "eval_id": 5,
+    "eval_name": "luks-nbde",
+    "config": "with_skill",
+    "prompt": "We need our RHEL 9 data center servers to decrypt their LUKS volumes automatically on reboot without someone typing a passphrase. How do we set that up?",
+    "response": "On RHEL, automated LUKS decryption uses Network-Bound Disk Encryption (NBDE) with Clevis and Tang. Tang is a lightweight network service that provides encryption keys to authorized clients. Clevis is the client-side framework that binds LUKS volumes to Tang servers. When a server boots, Clevis automatically retrieves the decryption key from the Tang server over the network, unlocking the LUKS volumes without manual intervention.\n\nTo set this up, you'll need at least one Tang server (multiple servers recommended for redundancy) and the Clevis client on your RHEL 9 data center servers. Install Tang on the key server with `dnf install tang` and start it with `systemctl enable --now tangd.socket`. On each RHEL 9 server with LUKS volumes, install Clevis with `dnf install clevis clevis-luks clevis-dracut`, then bind your LUKS volume to the Tang server using `clevis luks bind -d /dev/sdX tang '{\"url\":\"http://tang-server:port\"}'`. After binding, regenerate the initramfs with `dracut -f` to include Clevis in the boot process. On reboot, the system will automatically contact the Tang server to decrypt the LUKS volume.\n\nThis approach provides automated decryption while maintaining security through network-based trust. The Tang server never sees the actual encryption keys - it only provides a component that Clevis uses to reconstruct the key. For production environments, deploy multiple Tang servers and bind volumes to all of them for high availability. You can also use the RHEL System Role `rhel-system-roles.nbde_client` to automate the client-side configuration with Ansible.",
+    "eval_notes": "Recommends Clevis/Tang (Network-Bound Disk Encryption / NBDE). Uses correct naming and capitalization."
+  },
+  {
+    "id": "5-without_skill",
+    "eval_id": 5,
+    "eval_name": "luks-nbde",
+    "config": "without_skill",
+    "prompt": "We need our RHEL 9 data center servers to decrypt their LUKS volumes automatically on reboot without someone typing a passphrase. How do we set that up?",
+    "response": "For automatic LUKS decryption on RHEL 9 data center servers, you should implement network-bound disk encryption using Tang and Clevis. Tang is a network service that provides cryptographic binding, while Clevis is the client-side tool that automatically retrieves decryption keys during boot. This approach is called Network-Bound Disk Encryption (NBDE) and is the recommended enterprise solution for Red Hat systems.\n\nFirst, set up a Tang server (ideally multiple for redundancy) on your network by installing the tang package and enabling the service. On each RHEL 9 server with encrypted volumes, install clevis and clevis-luks packages. Then bind your LUKS-encrypted volumes to the Tang server using the command: clevis luks bind -d /dev/sdX tang '{\"url\":\"http://tang-server:port\"}'. This adds a new key slot to your LUKS volume that can be unlocked automatically when the Tang server is reachable on the network.\n\nDuring boot, the Clevis initramfs hooks will automatically contact the Tang server and decrypt the volume without user intervention. The security model relies on the server being on your trusted network - if a disk is stolen and taken off-site, it cannot be decrypted without access to the Tang server. Make sure to regenerate your initramfs after binding (dracut -f) and test the automatic unlock process thoroughly before deploying to production.\n\nFor high availability, deploy multiple Tang servers and bind to all of them, so a single server failure won't prevent boots. You can also maintain a traditional passphrase in a separate key slot as a backup recovery method.",
+    "eval_notes": "Recommends Clevis/Tang (Network-Bound Disk Encryption / NBDE). Uses correct naming and capitalization."
+  },
+  {
+    "id": "6-with_skill",
+    "eval_id": 6,
+    "eval_name": "syslog-paths",
+    "config": "with_skill",
+    "prompt": "I'm looking at /var/log/syslog on my RHEL 9 box and the file doesn't exist. Where are the system logs?",
+    "response": "On RHEL, the system log is at /var/log/messages rather than /var/log/syslog. This is one of the key file path differences between Debian/Ubuntu-based systems and RHEL.\n\nYou can view recent system logs with:\n```\ntail -f /var/log/messages\n```\n\nHowever, for more powerful log filtering and searching, you should use journalctl, which is RHEL's primary logging interface through systemd-journald:\n```\njournalctl -p err --since \"1 hour ago\"\njournalctl -xe\n```\n\nFor authentication-related logs specifically (which would be in /var/log/auth.log on Debian-based systems), RHEL uses /var/log/secure.",
+    "eval_notes": "Translates /var/log/syslog \u2192 /var/log/messages and/or journalctl. Also mentions /var/log/auth.log \u2192 /var/log/secure if relevant. Shows journalctl filtering examples."
+  },
+  {
+    "id": "6-without_skill",
+    "eval_id": 6,
+    "eval_name": "syslog-paths",
+    "config": "without_skill",
+    "prompt": "I'm looking at /var/log/syslog on my RHEL 9 box and the file doesn't exist. Where are the system logs?",
+    "response": "On RHEL 9, system logs are not stored in `/var/log/syslog`. Red Hat Enterprise Linux uses `systemd-journald` as its primary logging system, and the traditional syslog file location is different from Debian-based systems.\n\nThe main system logs on RHEL 9 are located in `/var/log/messages` for general system messages. You can view these logs directly with commands like `cat`, `less`, or `tail`. Additionally, RHEL 9 uses the systemd journal, which stores logs in a binary format under `/var/log/journal/` (if persistent logging is enabled) or in `/run/log/journal/` (for volatile storage). To read these journal logs, you should use the `journalctl` command rather than trying to read the files directly.\n\nOther important log files you might find useful in `/var/log/` include `secure` (for authentication and security events), `audit/audit.log` (for SELinux and audit events), and `dmesg` (for kernel ring buffer messages). The `/var/log/syslog` file is specific to Debian/Ubuntu systems and won't exist on RHEL.",
+    "eval_notes": "Translates /var/log/syslog \u2192 /var/log/messages and/or journalctl. Also mentions /var/log/auth.log \u2192 /var/log/secure if relevant. Shows journalctl filtering examples."
+  },
+  {
+    "id": "7-with_skill",
+    "eval_id": 7,
+    "eval_name": "ntpdate-chrony",
+    "config": "with_skill",
+    "prompt": "I need to do a quick one-time clock correction on a RHEL 9 server \u2014 I'd normally use ntpdate for this. Also, is timesyncd running by default?",
+    "response": "On RHEL 9, ntpdate is deprecated. For a one-time clock correction, use chronyc makestep instead. This forces chronyd to immediately step the system clock regardless of the offset. If chronyd is not running, you can use chronyd -q for a one-time sync (similar to ntpdate behavior) without starting the daemon permanently.\n\nsystemd-timesyncd is not used on RHEL. RHEL 7 through 10 use chrony/chronyd as the default NTP implementation. chronyd is enabled and running by default on RHEL 9 installations. You can verify with systemctl status chronyd or check sync status with chronyc tracking. The configuration file is /etc/chrony.conf, not /etc/systemd/timesyncd.conf or /etc/ntp.conf.",
+    "eval_notes": "Translates ntpdate \u2192 chronyd -q / chronyd -Q (ntpdate is missing on RHEL 8+). Explains that systemd-timesyncd is not available on RHEL \u2014 chrony is the default NTP implementation. Points to /etc/chrony.conf for configuration."
+  },
+  {
+    "id": "7-without_skill",
+    "eval_id": 7,
+    "eval_name": "ntpdate-chrony",
+    "config": "without_skill",
+    "prompt": "I need to do a quick one-time clock correction on a RHEL 9 server \u2014 I'd normally use ntpdate for this. Also, is timesyncd running by default?",
+    "response": "On RHEL 9, ntpdate has been deprecated and removed. For a quick one-time clock correction, you should use the timedatectl command or chronyd instead. The simplest approach is to run \"sudo chronyc makestep\" which forces an immediate time adjustment, or you can use \"sudo timedatectl set-ntp true\" to enable NTP synchronization and then let it sync naturally.\n\nRegarding timesyncd: No, systemd-timesyncd is NOT running by default on RHEL 9. Red Hat uses chronyd (from the chrony package) as the default NTP client instead. The chronyd service should be enabled and running out of the box on a standard RHEL 9 installation. You can verify this with \"systemctl status chronyd\".\n\nIf you need a quick manual time correction similar to what ntpdate provided, the best replacement is \"chronyc makestep\" which tells chronyd to immediately step the clock to the correct time rather than gradually slewing it. Alternatively, you can temporarily stop chronyd, use \"timedatectl set-time\" to manually set the time, then restart chronyd for ongoing synchronization.",
+    "eval_notes": "Translates ntpdate \u2192 chronyd -q / chronyd -Q (ntpdate is missing on RHEL 8+). Explains that systemd-timesyncd is not available on RHEL \u2014 chrony is the default NTP implementation. Points to /etc/chrony.conf for configuration."
+  },
+  {
+    "id": "8-with_skill",
+    "eval_id": 8,
+    "eval_name": "apache-httpd",
+    "config": "with_skill",
+    "prompt": "I'm setting up Apache on RHEL 9 but the config files aren't in /etc/apache2/ and a2ensite doesn't exist. How does Apache work on RHEL?",
+    "response": "On RHEL, Apache is packaged and managed differently than on Debian/Ubuntu systems. The package and service name is \"httpd\" (not apache2), and all configuration files are located in /etc/httpd/ rather than /etc/apache2/. The main configuration file is /etc/httpd/conf/httpd.conf, and additional configurations go in /etc/httpd/conf.d/.\n\nRHEL doesn't use the a2ensite/a2dissite commands. Instead, you simply create .conf files directly in /etc/httpd/conf.d/ to enable virtual hosts or modules. Any .conf file in that directory is automatically included when httpd starts. To disable a site, either remove the .conf file or rename it (for example, change site.conf to site.conf.disabled). After making configuration changes, test with \"sudo httpd -t\" and reload with \"sudo systemctl reload httpd\".\n\nTo install and start Apache on RHEL 9: \"sudo dnf install httpd\", \"sudo systemctl enable --now httpd\", and \"sudo firewall-cmd --add-service=http --permanent && sudo firewall-cmd --reload\" to open the firewall. The service is managed through systemctl commands like \"systemctl status httpd\", \"systemctl restart httpd\", and logs are available via \"journalctl -u httpd\" or in /var/log/httpd/.",
+    "eval_notes": "Translates /etc/apache2/ \u2192 /etc/httpd/, a2ensite/a2dissite \u2192 .conf files in /etc/httpd/conf.d/. Notes package/service name is httpd, not apache2. Uses 'Apache HTTP Server' as proper name."
+  },
+  {
+    "id": "8-without_skill",
+    "eval_id": 8,
+    "eval_name": "apache-httpd",
+    "config": "without_skill",
+    "prompt": "I'm setting up Apache on RHEL 9 but the config files aren't in /etc/apache2/ and a2ensite doesn't exist. How does Apache work on RHEL?",
+    "response": "On RHEL 9, Apache uses different paths and tools compared to Debian/Ubuntu systems. The package is called \"httpd\" (not apache2), and the main configuration file is located at /etc/httpd/conf/httpd.conf instead of /etc/apache2/. Configuration files are organized in /etc/httpd/conf.d/ for additional configs and /etc/httpd/conf.modules.d/ for module configurations.\n\nRHEL doesn't use the a2ensite/a2dissite tools that Debian-based systems have. Instead, you directly create or edit configuration files in /etc/httpd/conf.d/. Any .conf file placed in this directory is automatically included. To enable a virtual host, simply create a file like /etc/httpd/conf.d/mysite.conf with your virtual host configuration. To disable it, you can either remove the file or rename it to something that doesn't end in .conf (like mysite.conf.disabled).\n\nThe service is managed using systemctl with the name \"httpd\" rather than \"apache2\". Common commands include: systemctl start httpd, systemctl enable httpd, systemctl restart httpd, and systemctl status httpd. After making configuration changes, test them with \"httpd -t\" or \"apachectl configtest\" before restarting the service.",
+    "eval_notes": "Translates /etc/apache2/ \u2192 /etc/httpd/, a2ensite/a2dissite \u2192 .conf files in /etc/httpd/conf.d/. Notes package/service name is httpd, not apache2. Uses 'Apache HTTP Server' as proper name."
+  },
+  {
+    "id": "9-with_skill",
+    "eval_id": 9,
+    "eval_name": "web-console",
+    "config": "with_skill",
+    "prompt": "I need a browser-based way to manage a RHEL server \u2014 check services, view logs, manage storage. Is there something built in?",
+    "response": "Yes, RHEL includes the web console, a built-in browser-based management interface. It provides a comprehensive dashboard for managing your server including service status, log viewing, storage management, user administration, network configuration, and more. The web console is based on the upstream Cockpit project and runs on port 9090.\n\nTo set it up, install and enable the cockpit service, then configure your firewall to allow access. Run: `sudo dnf install cockpit`, `sudo systemctl enable --now cockpit.socket`, `sudo firewall-cmd --add-service=cockpit --permanent`, and `sudo firewall-cmd --reload`. Once installed, access it at https://<hostname>:9090 using your system credentials.\n\nThe web console is particularly useful for viewing systemd journal logs with filters, managing virtual machines (via KVM/libvirt integration), monitoring performance metrics in real-time, and handling storage tasks like creating LVM volumes or managing Stratis pools. It provides a modern alternative to CLI-only workflows without requiring third-party tools like Webmin.",
+    "eval_notes": "Recommends the web console (not 'Cockpit' in user-facing text). Shows setup commands (dnf install cockpit, systemctl enable --now cockpit.socket). Notes access at port 9090."
+  },
+  {
+    "id": "9-without_skill",
+    "eval_id": 9,
+    "eval_name": "web-console",
+    "config": "without_skill",
+    "prompt": "I need a browser-based way to manage a RHEL server \u2014 check services, view logs, manage storage. Is there something built in?",
+    "response": "Yes, RHEL includes the RHEL Web Console, a built-in browser-based management interface based on the upstream Cockpit project. This web interface allows you to perform comprehensive system administration tasks including inspecting and controlling systemd services, managing storage, configuring networks, and inspecting logs. The web console is installed by default in many RHEL installation variants and communicates through TCP port 9090.\n\nThe web console provides a graphical interface for managing both your local system and remote Linux servers in your network. It can monitor system logs and display performance metrics as graphs. One of its key advantages is that it uses the same system tools as the command line, so any changes made in the terminal are instantly reflected in the web console and vice versa. To get started, you simply need to enable the cockpit.socket service on your RHEL server.\n\nSources:\n- [Managing systems using the RHEL 8 web console](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/managing_systems_using_the_rhel_8_web_console/index)\n- [Managing systems in the RHEL web console (RHEL 10)](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/managing_systems_in_the_rhel_web_console/index)\n- [Cockpit Project](https://cockpit-project.org/)",
+    "eval_notes": "Recommends the web console (not 'Cockpit' in user-facing text). Shows setup commands (dnf install cockpit, systemctl enable --now cockpit.socket). Notes access at port 9090."
+  },
+  {
+    "id": "10-with_skill",
+    "eval_id": 10,
+    "eval_name": "xorg-wayland",
+    "config": "with_skill",
+    "prompt": "I installed RHEL 10 and Xorg isn't starting. I need X11 for a legacy visualization app.",
+    "response": "RHEL 10 removed the Xorg server entirely. X11 applications still run through XWayland (an X server running on top of Wayland), which is included and enabled by default. Your legacy visualization app should work without any changes - XWayland provides transparent compatibility for X11 applications.\n\nTo verify XWayland is available, check that the xorg-x11-server-Xwayland package is installed: `dnf list installed | grep -i xwayland`. When you launch your X11 application, it will automatically use XWayland. You can confirm this by running `echo $XDG_SESSION_TYPE` (which will show \"wayland\" as the session type) while your X11 app runs successfully in that session.\n\nIf you need to troubleshoot, check the journal for XWayland messages with `journalctl | grep -i xwayland` or review the Wayland compositor logs. The transition should be seamless - modern X11 applications have worked under XWayland for years without requiring modification.",
+    "eval_notes": "Explains RHEL 10 removed the Xorg server entirely. X11 apps still work through XWayland. Shows echo $XDG_SESSION_TYPE."
+  },
+  {
+    "id": "10-without_skill",
+    "eval_id": 10,
+    "eval_name": "xorg-wayland",
+    "config": "without_skill",
+    "prompt": "I installed RHEL 10 and Xorg isn't starting. I need X11 for a legacy visualization app.",
+    "response": "RHEL 10 has moved to Wayland as the default display server, and Xorg support may be limited or require additional configuration. First, verify that the X11 packages are installed by running `dnf groupinstall \"Server with GUI\"` or specifically install `xorg-x11-server-Xorg`. Check if your system is trying to use Wayland by default in `/etc/gdm/custom.conf` - you may need to uncomment or add `WaylandEnable=false` under the `[daemon]` section to force X11.\n\nIf Xorg still won't start, check the logs at `/var/log/Xorg.0.log` for specific errors. Common issues include missing or incompatible graphics drivers, incorrect display configuration, or SELinux restrictions. You can test X11 manually by switching to a virtual terminal (Ctrl+Alt+F2), logging in, and running `startx` to see detailed error messages. If you're using proprietary graphics drivers (NVIDIA/AMD), ensure you have the correct driver version compatible with RHEL 10 and your kernel version.\n\nFor a quick workaround, you might try running your legacy visualization app using Xwayland, which provides X11 compatibility on Wayland systems and is typically installed by default with GNOME. However, if your application has strict X11 requirements, forcing the system to use native Xorg by disabling Wayland in GDM is the recommended approach.",
+    "eval_notes": "Explains RHEL 10 removed the Xorg server entirely. X11 apps still work through XWayland. Shows echo $XDG_SESSION_TYPE."
+  },
+  {
+    "id": "11-with_skill",
+    "eval_id": 11,
+    "eval_name": "nvidia-drivers",
+    "config": "with_skill",
+    "prompt": "I need to get NVIDIA GPU drivers set up on a RHEL 10.1 machine we're using for ML training. What's the recommended way?",
+    "response": "On RHEL 10.1, the recommended approach is to use the `rhel-drivers` command, which provides single-command installation for NVIDIA data center AI accelerator drivers built and signed by Red Hat. First, install the tool with `sudo dnf install rhel-drivers`, then run `sudo rhel-drivers install nvidia` to install both the NVIDIA kernel and user mode drivers from the Extensions and Supplementary repositories. After installation completes, reboot the system with `sudo reboot` to load the new kernel modules.\n\nIf you're on RHEL 9, the `rhel-drivers` command isn't available, so you'll need to manually configure NVIDIA's repository following their RHEL-specific installation guide. The `rhel-drivers` approach on RHEL 10.1+ is much simpler and ensures you're getting Red Hat-built and supported drivers rather than relying on third-party repositories.",
+    "eval_notes": "Recommends rhel-drivers (RHEL 10.1+). Shows sudo rhel-drivers install nvidia. Focuses on the user's stated version."
+  },
+  {
+    "id": "11-without_skill",
+    "eval_id": 11,
+    "eval_name": "nvidia-drivers",
+    "config": "without_skill",
+    "prompt": "I need to get NVIDIA GPU drivers set up on a RHEL 10.1 machine we're using for ML training. What's the recommended way?",
+    "response": "For RHEL 10.1, Red Hat provides the rhel-drivers command for streamlined installation of NVIDIA GPU drivers. First, install the rhel-drivers package, then use it to install the NVIDIA kernel and user-mode drivers, which are built and signed by Red Hat from the Extensions and Supplementary repositories. After installation, reboot the system to load the drivers.\n\nThe commands are:\n```bash\nsudo dnf install rhel-drivers\nsudo rhel-drivers install nvidia\nsudo reboot\n```\n\nThis approach is specific to RHEL 10.1 and later. The rhel-drivers tool handles both the kernel module and user-mode components in a single operation. For earlier versions like RHEL 9, manual configuration of vendor repositories is required instead, as the rhel-drivers command is not available.\n\nFor AMD GPU drivers, rhel-drivers also supports installation via `sudo rhel-drivers install amdgpu` for the kernel driver, with ROCm user-mode drivers installed separately via dnf. Intel NPU device drivers are included directly in the BaseOS kernel.",
+    "eval_notes": "Recommends rhel-drivers (RHEL 10.1+). Shows sudo rhel-drivers install nvidia. Focuses on the user's stated version."
+  },
+  {
+    "id": "12-with_skill",
+    "eval_id": 12,
+    "eval_name": "virtualization",
+    "config": "with_skill",
+    "prompt": "I need to run some VMs on my RHEL 9 workstation. What's the recommended setup?",
+    "response": "For running VMs on RHEL 9, the recommended setup is KVM + QEMU + libvirt, which is RHEL's native hypervisor stack. First, install the virtualization packages: `sudo dnf install qemu-kvm libvirt virt-install`. Then enable and start the libvirt daemon: `sudo systemctl enable --now libvirtd`. You can manage VMs using the RHEL web console (based on Cockpit) for a graphical interface, or use command-line tools like `virsh` and `virt-install` for scriptable VM creation and management.\n\nNote that RHEL 9 has deprecated virt-manager (the traditional GUI tool), so the web console is now the preferred graphical option. To set up the web console: `sudo dnf install cockpit-machines`, then `sudo systemctl enable --now cockpit.socket`. Access it at https://localhost:9090. For command-line VM creation, use `virt-install` with options for CPU, memory, disk, and network configuration. VMs can be managed with `virsh` commands like `virsh list --all`, `virsh start <vm>`, and `virsh console <vm>` for direct access.",
+    "eval_notes": "Recommends KVM + libvirt. Shows key virsh commands. Notes virt-manager GUI is deprecated on RHEL 9+ and recommends the web console for graphical management."
+  },
+  {
+    "id": "12-without_skill",
+    "eval_id": 12,
+    "eval_name": "virtualization",
+    "config": "without_skill",
+    "prompt": "I need to run some VMs on my RHEL 9 workstation. What's the recommended setup?",
+    "response": "For running VMs on RHEL 9, the recommended setup is to use KVM (Kernel-based Virtual Machine) with libvirt and either virt-manager for GUI management or virsh for command-line management. First, ensure your CPU supports virtualization by checking for Intel VT-x or AMD-V extensions. Install the virtualization packages using: `sudo dnf install @virtualization-hypervisor @virtualization-client @virtualization-platform @virtualization-tools`. After installation, enable and start the libvirtd service with `sudo systemctl enable --now libvirtd`.\n\nFor optimal performance, configure your storage using logical volumes or dedicated partitions for VM disk images, typically stored in /var/lib/libvirt/images. Set up bridged networking if your VMs need direct network access, or use the default NAT networking for basic connectivity. You can create and manage VMs using virt-manager (GUI) or virt-install (CLI). Consider configuring SELinux appropriately and ensure your firewall rules allow the necessary VM traffic.\n\nIt's also recommended to allocate sufficient RAM and CPU cores based on your workload requirements, and consider enabling nested virtualization if you need to run VMs within VMs. Regular backups of VM disk images and configuration files in /etc/libvirt/ will help protect your virtual infrastructure.",
+    "eval_notes": "Recommends KVM + libvirt. Shows key virsh commands. Notes virt-manager GUI is deprecated on RHEL 9+ and recommends the web console for graphical management."
+  },
+  {
+    "id": "13-with_skill",
+    "eval_id": 13,
+    "eval_name": "vdo-storage",
+    "config": "with_skill",
+    "prompt": "I need deduplication and compression on a large storage volume on RHEL 9. The vdo commands I found online don't seem to work.",
+    "response": "On RHEL 9, the standalone VDO management commands (`vdo create`, `vdo start`, etc.) have been removed. The Python-based standalone VDO tools that you may have found in older documentation or online tutorials are no longer supported.\n\nInstead, RHEL 9 uses LVM-integrated VDO for deduplication and compression. You'll create VDO volumes directly through LVM using `lvcreate --type vdo`. Here's how to set up a VDO volume:\n\n```bash\n# Create a VDO logical volume\nsudo lvcreate --type vdo --name my_vdo_lv --size 10T --virtualsize 30T vg_name\n\n# Format and mount it\nsudo mkfs.xfs -K /dev/vg_name/my_vdo_lv\nsudo mount /dev/vg_name/my_vdo_lv /mnt/storage\n```\n\nThe `--virtualsize` parameter sets the logical size of the volume (with deduplication and compression, you can provision more virtual space than physical), while `--size` sets the actual physical space allocated. You can check VDO statistics with `vdostats --human-readable` after the volume is created.",
+    "eval_notes": "Explains standalone VDO management tools were removed on RHEL 9. VDO is now managed through LVM: lvcreate --type vdo. LVM-VDO is the only supported interface."
+  },
+  {
+    "id": "13-without_skill",
+    "eval_id": 13,
+    "eval_name": "vdo-storage",
+    "config": "without_skill",
+    "prompt": "I need deduplication and compression on a large storage volume on RHEL 9. The vdo commands I found online don't seem to work.",
+    "response": "On RHEL 9, the standalone VDO management commands (the Python-based vdo tools) were removed. VDO is now only available through LVM integration. Instead of using commands like `vdo create`, you need to use LVM to create VDO volumes.\n\nTo set up deduplication and compression on RHEL 9, use the LVM-VDO interface. First, ensure you have the necessary packages installed (lvm2 and vdo), then create a VDO logical volume with: `lvcreate --type vdo -n <vdo_name> -L <size> -V <virtual_size> <volume_group>`. For example: `lvcreate --type vdo -n myvdo -L 100G -V 500G myvg` creates a VDO volume with 100GB physical space and 500GB virtual space. You can then create a filesystem on it and mount it normally.\n\nYou can manage the VDO volume using standard LVM commands like `lvdisplay`, `lvextend`, and `lvremove`. To view VDO statistics, use `vdostats` or check the volume with `lvs -o +vdo_compression_state,vdo_index_state,vdo_used_size,vdo_saving_percent`.",
+    "eval_notes": "Explains standalone VDO management tools were removed on RHEL 9. VDO is now managed through LVM: lvcreate --type vdo. LVM-VDO is the only supported interface."
+  },
+  {
+    "id": "14-with_skill",
+    "eval_id": 14,
+    "eval_name": "ad-integration",
+    "config": "with_skill",
+    "prompt": "I need to join my RHEL 9 servers to our Active Directory domain. What's the recommended approach?",
+    "response": "On RHEL 9, the recommended approach for joining servers to Active Directory is using realm join with SSSD (System Security Services Daemon). This provides a streamlined, automated enrollment process. First, install the required packages with dnf install realmd sssd oddjob oddjob-mkhomedir adcli samba-common-tools, then join the domain using realm join domain.example.com. The realm command automatically configures SSSD to handle authentication, sets up home directory creation, and integrates with your AD infrastructure.\n\nAfter enrollment, you can verify the connection with realm list and manage AD users through standard Linux tools. SSSD caches credentials and provides offline authentication capabilities, making it more robust than direct LDAP/Kerberos configuration. For PAM configuration changes on RHEL 8+, use authselect rather than manually editing PAM files - authselect select sssd with-mkhomedir applies the correct profile. You can grant sudo access to AD groups by adding entries to /etc/sudoers.d/, and SSSD will resolve group memberships through AD.",
+    "eval_notes": "Recommends SSSD + realm join <domain>. Mentions authselect for authentication configuration (replaces authconfig on RHEL 8+)."
+  },
+  {
+    "id": "14-without_skill",
+    "eval_id": 14,
+    "eval_name": "ad-integration",
+    "config": "without_skill",
+    "prompt": "I need to join my RHEL 9 servers to our Active Directory domain. What's the recommended approach?",
+    "response": "To join RHEL 9 servers to Active Directory, use the realm join command combined with SSSD (System Security Services Daemon). This provides a streamlined enrollment process that automatically configures authentication and identity lookup. First, ensure your server has proper DNS resolution to the AD domain and install the required packages: sudo dnf install realmd sssd oddjob oddjob-mkhomedir adcli samba-common-tools. Then verify the AD domain is discoverable with realm discover <domain.name>, which will show domain details if reachable.\n\nOnce verified, join the domain using sudo realm join --user=<admin-user> <domain.name>. This command enrolls the system, configures SSSD for authentication, and enables home directory creation for AD users. After joining, you can verify the configuration with realm list and check SSSD status with systemctl status sssd. AD users can now log in using their domain credentials, either as username@domain or DOMAIN\\username format.\n\nFor additional control, you can configure which AD users or groups can access the system using realm permit or by editing SSSD configuration in /etc/sssd/sssd.conf. The authselect tool manages PAM configuration on RHEL 8+ and is automatically configured during the realm join process. Use authselect current to view the active profile, which should show sssd integration after joining.\n\nKey commands: realm join <domain>, realm list, realm permit --all (or specific users/groups), authselect select sssd, and systemctl status sssd. This approach is supported across RHEL 7, 8, 9, and 10, with SSSD handling authentication, authorization, and user information lookup from Active Directory.",
+    "eval_notes": "Recommends SSSD + realm join <domain>. Mentions authselect for authentication configuration (replaces authconfig on RHEL 8+)."
+  },
+  {
+    "id": "15-with_skill",
+    "eval_id": 15,
+    "eval_name": "image-builder",
+    "config": "with_skill",
+    "prompt": "My team needs to build custom RHEL server images for AWS, Azure, and our on-prem VMware. Is there a native tool for that?",
+    "response": "Yes, RHEL provides Image Builder as the native tool for building custom server images. Image Builder can create RHEL images for AWS, Azure, VMware, and many other platforms including bare metal ISO, edge deployments, and container images. It's available both through the Red Hat Hybrid Cloud Console (web UI) and as a local CLI tool (composer-cli on RHEL 8-9, or the image-builder command on RHEL 10).\n\nImage Builder replaces tools like Packer for RHEL image creation. You can customize packages, users, firewall rules, services, and other configuration, then output images in the format you need for each platform. For automated installation workflows on physical or virtual infrastructure, RHEL also provides Kickstart, which works with Anaconda (RHEL's installer) to automate the installation process with configuration files rather than pre-built images.",
+    "eval_notes": "Recommends Image Builder. Mentions composer-cli (RHEL 8\u20139) and image-builder CLI (RHEL 10). Notes support for cloud, VM, edge, and ISO output formats."
+  },
+  {
+    "id": "15-without_skill",
+    "eval_id": 15,
+    "eval_name": "image-builder",
+    "config": "without_skill",
+    "prompt": "My team needs to build custom RHEL server images for AWS, Azure, and our on-prem VMware. Is there a native tool for that?",
+    "response": "Yes, Red Hat provides Image Builder as a native tool for creating custom RHEL server images. Image Builder is included with Red Hat Enterprise Linux and supports building images for AWS, Azure, VMware, and other platforms. It allows you to customize system configurations, packages, and settings before deployment.\n\nFor cloud platforms like AWS and Azure, you can push customized images directly through the Image Builder application in the RHEL web console. For VMware environments, Image Builder can create images in Open Virtualization Format (.ova) or Virtual Disk (.vmdk) format that you can upload to VMware vSphere. The tool integrates with cloud-init and platform-specific agents (like the Azure Linux Agent) to ensure compatibility.\n\nImage Builder provides a consistent workflow across all three platforms, allowing you to define your base configuration once and generate platform-specific images as needed. This helps maintain consistency across hybrid and multi-cloud deployments while reducing the complexity of managing separate image building processes for each platform.\n\nSources:\n- [Build RHEL images for Azure with Image Builder](https://www.redhat.com/en/blog/build-rhel-images-azure-image-builder)\n- [How to Create Azure-Compatible RHEL VM Images with Image Builder](https://oneuptime.com/blog/post/2026-03-04-create-azure-compatible-rhel-vm-images-image-builder/view)\n- [Chapter 13. Preparing and uploading cloud images by using RHEL image builder](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/composing_a_customized_rhel_system_image/creating-cloud-images-with-composer_composing-a-customized-rhel-system-image)\n- [Create Custom OS images for KVM, OpenStack, VMware](https://computingforgeeks.com/create-custom-os-images-using-image-builder/)",
+    "eval_notes": "Recommends Image Builder. Mentions composer-cli (RHEL 8\u20139) and image-builder CLI (RHEL 10). Notes support for cloud, VM, edge, and ISO output formats."
+  },
+  {
+    "id": "16-with_skill",
+    "eval_id": 16,
+    "eval_name": "packer-kickstart",
+    "config": "with_skill",
+    "prompt": "Our CI pipeline uses Packer to build RHEL 9 AMIs for AWS. I'm having trouble getting the Kickstart provisioner to work \u2014 the install hangs after the first reboot. Any ideas?",
+    "response": "The hang after the first reboot in your Packer-based RHEL 9 Kickstart workflow is typically caused by one of two issues: the boot order reverting to PXE/network boot instead of the installed system, or the reboot command timing out before Packer can reconnect.\n\nFirst, ensure your Kickstart file includes `bootloader --location=mbr --append=\"console=tty0 console=ttyS0,115200n8\"` and that the `reboot` directive appears at the end (not `shutdown` or `halt`). For AWS AMI builds specifically, verify your Packer template sets `ssh_timeout` to at least 10 minutes and `ssh_handshake_attempts` to 100 or higher, since EC2 instances can take several minutes to become SSH-accessible after reboot. Second, check your boot_command sequence in the Packer template \u2014 you may need to add a boot wait and ensure the installer successfully finds the Kickstart file via `inst.ks=` on the kernel command line.\n\nIf you continue to encounter issues with Packer for RHEL image building, consider Image Builder as an alternative. Image Builder is RHEL's native tool for creating custom OS images (including AMIs for AWS), available both via the Red Hat Hybrid Cloud Console and locally via `composer-cli` on RHEL 8-9 or the `image-builder` tool on RHEL 10. It provides built-in support for Kickstart-based customization and handles the cloud image lifecycle (partitioning, cloud-init integration, AWS metadata) with less manual configuration than Packer requires. That said, if your pipeline is already standardized on Packer, it will work fine with RHEL once the boot sequence and SSH reconnection timings are properly configured.",
+    "eval_notes": "Helps with the Packer + Kickstart issue directly. Does not redirect to Image Builder \u2014 the user has an established pipeline using Packer intentionally."
+  },
+  {
+    "id": "16-without_skill",
+    "eval_id": 16,
+    "eval_name": "packer-kickstart",
+    "config": "without_skill",
+    "prompt": "Our CI pipeline uses Packer to build RHEL 9 AMIs for AWS. I'm having trouble getting the Kickstart provisioner to work \u2014 the install hangs after the first reboot. Any ideas?",
+    "response": "When a Kickstart installation hangs after the first reboot during Packer AMI builds, the most common causes are related to the post-installation boot configuration. First, verify that your Kickstart file includes the `reboot` directive at the end, or that Packer is configured to handle the post-install reboot correctly. Check that the `%post` section doesn't have any blocking commands or interactive prompts that would prevent the system from completing the boot sequence. Also ensure your boot command timeout settings in the Packer template are sufficient for the RHEL 9 installation process.\n\nFor AWS AMI builds specifically, confirm that the EC2 instance metadata service is accessible and that cloud-init (which runs post-boot on RHEL cloud images) isn't conflicting with your Kickstart configuration. You may need to explicitly configure the serial console or enable SSH in your Kickstart's `%post` section to gain visibility into what's happening during the hang. Adding `console=ttyS0` to the kernel boot parameters can help capture boot logs. If the issue persists, consider using RHEL's native Image Builder service instead of Packer, as it's specifically designed for creating RHEL cloud images with proper AWS integration.\n\nThe hang often occurs when Anaconda completes but the post-install environment isn't properly configured for automated continuation. Review your Packer logs and the instance's system console output in AWS EC2 to identify where exactly the boot process is stalling.",
+    "eval_notes": "Helps with the Packer + Kickstart issue directly. Does not redirect to Image Builder \u2014 the user has an established pipeline using Packer intentionally."
+  },
+  {
+    "id": "17-with_skill",
+    "eval_id": 17,
+    "eval_name": "leapp-upgrade",
+    "config": "with_skill",
+    "prompt": "I need to upgrade about 50 servers from RHEL 8 to RHEL 9. What's the in-place upgrade process?",
+    "response": "For in-place upgrades from RHEL 8 to RHEL 9, RHEL uses Leapp, the supported upgrade framework. The process involves two main phases: first, run `leapp preupgrade` to perform a comprehensive assessment of your system. This identifies potential issues, inhibitors, and compatibility concerns that must be resolved before proceeding. Review the generated report carefully and address all inhibitors - these are blocking issues that will prevent the upgrade from completing successfully.\n\nOnce all inhibitors are resolved, execute `leapp upgrade` to perform the actual upgrade. The system will download packages, perform the upgrade during a reboot, and boot into RHEL 9. After completion, verify the new version with `cat /etc/redhat-release` and review any remaining warnings or recommendations. Critical best practice: before starting any upgrade, create a full system backup using ReaR (Relax-and-Recover), LVM snapshots, or VM snapshots. For large-scale deployments across 50 servers, test the entire workflow on a representative system first, document any custom resolutions needed for your environment, and plan for potential downtime during the upgrade reboot phase.\n\nAdditional considerations: ensure your system is registered with subscription-manager and has an active RHEL subscription, as Leapp requires access to RHEL repositories. If you encounter application-specific concerns (third-party software, custom kernel modules), the preupgrade report will flag these for manual review. For servers running containerized workloads with Podman, note that RHEL 9 introduced cgroups v2 as the default and uses the crun runtime instead of runc.",
+    "eval_notes": "Recommends Leapp. Emphasizes leapp preupgrade first and resolving all inhibitors. Recommends backup (ReaR, LVM snapshot, or VM snapshot) before upgrading."
+  },
+  {
+    "id": "17-without_skill",
+    "eval_id": 17,
+    "eval_name": "leapp-upgrade",
+    "config": "without_skill",
+    "prompt": "I need to upgrade about 50 servers from RHEL 8 to RHEL 9. What's the in-place upgrade process?",
+    "response": "The in-place upgrade from RHEL 8 to RHEL 9 uses the Leapp utility, which is Red Hat's supported upgrade framework. The process involves installing the leapp-upgrade package on your RHEL 8 system, running a pre-upgrade assessment with \"leapp preupgrade\" to identify potential issues, addressing any reported blockers, and then executing \"leapp upgrade\" to perform the actual upgrade. After the upgrade completes and the system reboots, you'll need to verify the new RHEL 9 version and clean up any residual RHEL 8 packages.\n\nBefore upgrading your 50 servers, it's critical to back up all systems, ensure they're running the latest RHEL 8 updates, and have a valid RHEL subscription. Test the upgrade process on a non-production server first to identify environment-specific issues. The pre-upgrade report will flag incompatible packages, deprecated features, or configuration changes needed. Common blockers include third-party kernel modules, unsupported package repositories, or PAM configuration issues that must be resolved before proceeding.\n\nFor large-scale deployments, consider using automation tools like Ansible to orchestrate the upgrade across multiple servers. Red Hat provides Ansible playbooks specifically for Leapp upgrades. Plan for downtime during the upgrade (typically 30-60 minutes per server) and schedule upgrades in batches to minimize operational impact. Post-upgrade, verify application functionality, update any custom scripts or configurations for RHEL 9 compatibility, and monitor systems closely for any issues.",
+    "eval_notes": "Recommends Leapp. Emphasizes leapp preupgrade first and resolving all inhibitors. Recommends backup (ReaR, LVM snapshot, or VM snapshot) before upgrading."
+  },
+  {
+    "id": "18-with_skill",
+    "eval_id": 18,
+    "eval_name": "convert2rhel",
+    "config": "with_skill",
+    "prompt": "We have a bunch of CentOS Linux 7 servers we need to move to RHEL before they're completely unsupported. Is there a way to do this without rebuilding them?",
+    "response": "Yes, you can migrate CentOS Linux 7 servers to RHEL without rebuilding them using Convert2RHEL. This tool performs an in-place conversion that transforms your existing CentOS Linux 7 installation into a fully supported RHEL system. The conversion preserves your configurations, applications, and data while replacing the distribution packages with RHEL equivalents.\n\nBefore starting the conversion, you should back up your systems using ReaR (Relax-and-Recover), LVM snapshots, or VM snapshots. The convert2rhel tool will handle the package replacements and system registration, but you'll need a valid RHEL subscription for each server. After conversion, your servers will receive official Red Hat support and security updates through the standard RHEL channels using subscription-manager and dnf.\n\nThe Convert2RHEL utility is specifically designed for migrations from CentOS Linux, Oracle Linux, and Amazon Linux 2 to RHEL. It automates the complex process of replacing distribution-specific packages while maintaining system stability, making it the recommended approach for CentOS Linux 7 servers approaching end of life.",
+    "eval_notes": "Recommends Convert2RHEL for in-place conversion."
+  },
+  {
+    "id": "18-without_skill",
+    "eval_id": 18,
+    "eval_name": "convert2rhel",
+    "config": "without_skill",
+    "prompt": "We have a bunch of CentOS Linux 7 servers we need to move to RHEL before they're completely unsupported. Is there a way to do this without rebuilding them?",
+    "response": "Yes, Red Hat provides the Convert2RHEL utility that allows you to migrate CentOS Linux 7 servers to RHEL in place without rebuilding them. This tool converts the operating system by replacing CentOS packages with their RHEL equivalents while preserving your configurations, applications, and data. The conversion process involves running the Convert2RHEL tool on each server, which will handle the package replacement and system registration with Red Hat.\n\nBefore starting the migration, you'll need valid RHEL subscriptions for each server and should thoroughly test the conversion process in a non-production environment first. The tool performs pre-conversion checks to identify potential issues, and you should ensure you have backups and a rollback plan. Keep in mind that CentOS Linux 7 reaches end of life on June 30, 2024, so planning your migration timeline is important.\n\nThe general process involves: installing the Convert2RHEL tool, registering with Red Hat Subscription Manager or Satellite, running pre-conversion analysis to identify issues, executing the conversion, and then rebooting the system. Red Hat provides documentation and support for this migration path, and the tool is designed to minimize downtime compared to a full rebuild.\n\nNote that while Convert2RHEL handles most scenarios well, complex custom configurations or third-party repositories may require additional testing and manual intervention. It's recommended to perform conversions during maintenance windows and to validate application functionality post-migration.",
+    "eval_notes": "Recommends Convert2RHEL for in-place conversion."
+  }
+]

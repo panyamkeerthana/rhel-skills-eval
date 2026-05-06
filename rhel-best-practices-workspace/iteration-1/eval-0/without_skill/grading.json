@@ -1,0 +1,4 @@
+{
+  "score": 92,
+  "justification": "Excellent answer that correctly identifies SELinux as the root cause and provides a complete, methodical solution. Includes all required diagnostic steps (ausearch, audit2why) and appropriate remediation using semanage port. Properly advises against disabling SELinux. Minor deduction for not emphasizing slightly more that the appropriate SELinux type should come from audit2why output rather than assuming http_port_t is correct for all custom web apps, but this is implied in the answer."
+}

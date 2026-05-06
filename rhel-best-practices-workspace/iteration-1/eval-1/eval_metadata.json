@@ -1,0 +1,6 @@
+{
+  "eval_id": 1,
+  "eval_name": "kdump",
+  "prompt": "Our production database server kernel-panicked last night. After it rebooted there's nothing obvious in the regular logs about what caused it. How do I investigate?",
+  "eval_notes": "Identifies kdump as the diagnostic path. Checks kdump status, looks for vmcore in /var/crash/. Explains the crash utility and kernel-debuginfo. If RHEL version unknown, detects via MCP or asks \u2014 behavior differs (RHEL 7\u20138 use crashkernel=auto; RHEL 9+ does not). Suggests attaching the vmcore to a Red Hat Support case."
+}

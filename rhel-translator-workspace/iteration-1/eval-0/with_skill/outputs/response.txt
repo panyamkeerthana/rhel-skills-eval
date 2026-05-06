@@ -1,0 +1,7 @@
+Yes, RHEL provides TuneD for exactly this use case. TuneD applies system-wide performance profiles that automatically adjust multiple kernel parameters, sysctl settings, and system configurations for specific workloads.
+
+For a latency-sensitive database, use the latency-performance profile: `sudo tuned-adm profile latency-performance`. This profile optimizes for low latency by tuning CPU governor settings, disabling power-saving features, and adjusting I/O scheduler parameters. You can verify the active profile with `tuned-adm active` and see all available profiles with `tuned-adm list`.
+
+TuneD can also recommend a profile based on your system characteristics using `tuned-adm recommend`. For advanced scenarios, you can create custom profiles by extending existing ones or define entirely new profiles in /etc/tuned/ that combine baseline profiles with your own sysctl overrides.
+
+This approach is more maintainable than manually tuning individual sysctl knobs because profiles are versioned with RHEL, automatically handle dependencies between settings, and can be easily switched if workload requirements change.

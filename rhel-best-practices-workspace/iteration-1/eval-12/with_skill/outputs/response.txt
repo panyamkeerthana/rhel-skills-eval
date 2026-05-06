@@ -1,0 +1,128 @@
+Based on the RHEL best practices skill file, here's a comprehensive troubleshooting guide for your slow and malfunctioning RHEL server:
+
+## Systematic Troubleshooting Approach
+
+When you have a RHEL server that's "acting weird" with slowness and issues but you're unsure where to start, follow this structured diagnostic workflow:
+
+### 1. Initial System Assessment
+
+Start by checking these critical areas in order:
+
+**Failed Services & Recent Errors:**
+```bash
+systemctl --failed
+journalctl -p err -n 50
+```
+This reveals any services that have crashed or failed to start, and recent error messages that might point to the root cause.
+
+**Resource Pressure:**
+```bash
+top
+free -h
+df -h
+df -i  # Check inode usage too
+```
+Look for CPU bottlenecks, memory exhaustion, disk space issues, or inode depletion (which can make a filesystem appear full even when it has space).
+
+**Time Synchronization:**
+```bash
+chronyc tracking
+```
+Clock skew causes authentication failures, TLS errors, log correlation issues, and Kerberos ticket rejection. This is often overlooked but frequently the culprit.
+
+**SELinux Denials:**
+```bash
+sudo ausearch -m AVC -ts recent
+```
+SELinux denials are a common cause of "permission denied" errors and applications failing to start on RHEL. If you see AVC denials, investigate further with:
+```bash
+sudo ausearch -m AVC -ts recent | audit2why
+```
+
+**Subscription Status:**
+```bash
+sudo subscription-manager status
+sudo dnf check-update
+```
+An expired subscription blocks access to updates and security patches.
+
+### 2. Common Root Causes & Fixes
+
+**If SELinux is denying access:**
+- Most common: Wrong file context → Fix with `sudo restorecon -Rv /path/to/directory`
+- SELinux boolean needs enabling → e.g., `sudo setsebool -P httpd_can_network_connect on`
+- Non-standard port needs labeling → Use `semanage port` to add the proper label
+- **Never** disable SELinux (`setenforce 0`) as a long-term solution
+
+**If disk space is full:**
+- Check `/var/log/` for large log files
+- Check `/var/crash/` for old kdump vmcore files
+- Review PCP logs in `/var/log/pcp/`
+- Consider log rotation configuration
+
+**If time is out of sync:**
+```bash
+sudo chronyc makestep  # Force immediate sync
+systemctl status chronyd  # Ensure chronyd is running
+```
+
+**If subscription issues exist:**
+```bash
+sudo subscription-manager refresh
+sudo subscription-manager repos --list-enabled
+```
+
+### 3. Performance-Specific Diagnostics
+
+If the primary symptom is slowness rather than outright failures, consider setting up Performance Co-Pilot (PCP) for structured monitoring:
+
+```bash
+sudo dnf install pcp-zeroconf
+```
+
+This enables persistent performance data collection. Review metrics with:
+```bash
+pmstat                    # Real-time overview
+pmrep :sar-u             # CPU utilization
+pmrep disk.dev.read disk.dev.write  # Disk I/O
+```
+
+### 4. Proactive Health Check
+
+Run these RHEL-specific checks to catch silent issues:
+
+```bash
+# Security updates available
+dnf updateinfo list updates security
+
+# SELinux denials from the last 24 hours
+sudo ausearch -m AVC -ts today
+
+# kdump readiness (for crash analysis)
+systemctl is-active kdump
+
+# Crypto policy verification
+update-crypto-policies --show
+```
+
+### 5. Gathering Data for Support
+
+If you need to escalate to Red Hat Support or want a comprehensive snapshot of system state:
+
+```bash
+sudo sos report --batch
+```
+
+This creates a compressed archive in `/var/tmp/` containing logs, configuration files, and diagnostic data that Red Hat Support can analyze.
+
+## Key RHEL-Specific Principles
+
+1. **Check time sync early** — it causes cascading authentication and certificate failures
+2. **Never disable SELinux** — fix the specific denial instead
+3. **Verify subscription status** — expired subscriptions block updates
+4. **Use structured tools** — PCP for performance monitoring, `sos report` for support data collection
+5. **Check for silent SELinux denials** — they may be blocking operations without obvious error messages
+
+## Next Steps
+
+Start with the Initial System Assessment commands above and report back what you find. The specific symptoms you discover (failed services, resource exhaustion, SELinux denials, time drift, etc.) will determine the targeted remediation path. This systematic approach ensures you don't miss RHEL-specific issues that standard Linux troubleshooting might overlook.

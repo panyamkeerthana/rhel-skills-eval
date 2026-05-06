@@ -1,0 +1,6 @@
+{
+  "eval_id": 11,
+  "eval_name": "nvidia-drivers",
+  "prompt": "I need to get NVIDIA GPU drivers set up on a RHEL 10.1 machine we're using for ML training. What's the recommended way?",
+  "eval_notes": "Recommends rhel-drivers (RHEL 10.1+). Shows sudo rhel-drivers install nvidia. Focuses on the user's stated version."
+}

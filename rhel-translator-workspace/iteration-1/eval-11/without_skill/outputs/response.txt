@@ -1,0 +1,12 @@
+For RHEL 10.1, Red Hat provides the rhel-drivers command for streamlined installation of NVIDIA GPU drivers. First, install the rhel-drivers package, then use it to install the NVIDIA kernel and user-mode drivers, which are built and signed by Red Hat from the Extensions and Supplementary repositories. After installation, reboot the system to load the drivers.
+
+The commands are:
+```bash
+sudo dnf install rhel-drivers
+sudo rhel-drivers install nvidia
+sudo reboot
+```
+
+This approach is specific to RHEL 10.1 and later. The rhel-drivers tool handles both the kernel module and user-mode components in a single operation. For earlier versions like RHEL 9, manual configuration of vendor repositories is required instead, as the rhel-drivers command is not available.
+
+For AMD GPU drivers, rhel-drivers also supports installation via `sudo rhel-drivers install amdgpu` for the kernel driver, with ROCm user-mode drivers installed separately via dnf. Intel NPU device drivers are included directly in the BaseOS kernel.

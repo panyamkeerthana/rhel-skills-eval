@@ -1,0 +1,6 @@
+{
+  "eval_id": 12,
+  "eval_name": "diagnostic-triage",
+  "prompt": "My RHEL server is acting weird \u2014 it's slow and some things aren't working. I don't really know where to start.",
+  "eval_notes": "Follows the triage order from the skill (failed services \u2192 resource pressure \u2192 network \u2192 time sync \u2192 SELinux \u2192 subscription). If MCP is available, uses MCP tools for initial assessment. Ends with a diagnosis and recommended path forward, not just raw commands."
+}

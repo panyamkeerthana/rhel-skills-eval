@@ -1,0 +1,5 @@
+On RHEL 9, Apache uses different paths and tools compared to Debian/Ubuntu systems. The package is called "httpd" (not apache2), and the main configuration file is located at /etc/httpd/conf/httpd.conf instead of /etc/apache2/. Configuration files are organized in /etc/httpd/conf.d/ for additional configs and /etc/httpd/conf.modules.d/ for module configurations.
+
+RHEL doesn't use the a2ensite/a2dissite tools that Debian-based systems have. Instead, you directly create or edit configuration files in /etc/httpd/conf.d/. Any .conf file placed in this directory is automatically included. To enable a virtual host, simply create a file like /etc/httpd/conf.d/mysite.conf with your virtual host configuration. To disable it, you can either remove the file or rename it to something that doesn't end in .conf (like mysite.conf.disabled).
+
+The service is managed using systemctl with the name "httpd" rather than "apache2". Common commands include: systemctl start httpd, systemctl enable httpd, systemctl restart httpd, and systemctl status httpd. After making configuration changes, test them with "httpd -t" or "apachectl configtest" before restarting the service.

@@ -1,0 +1,5 @@
+On RHEL 9, system logs are not stored in `/var/log/syslog`. Red Hat Enterprise Linux uses `systemd-journald` as its primary logging system, and the traditional syslog file location is different from Debian-based systems.
+
+The main system logs on RHEL 9 are located in `/var/log/messages` for general system messages. You can view these logs directly with commands like `cat`, `less`, or `tail`. Additionally, RHEL 9 uses the systemd journal, which stores logs in a binary format under `/var/log/journal/` (if persistent logging is enabled) or in `/run/log/journal/` (for volatile storage). To read these journal logs, you should use the `journalctl` command rather than trying to read the files directly.
+
+Other important log files you might find useful in `/var/log/` include `secure` (for authentication and security events), `audit/audit.log` (for SELinux and audit events), and `dmesg` (for kernel ring buffer messages). The `/var/log/syslog` file is specific to Debian/Ubuntu systems and won't exist on RHEL.

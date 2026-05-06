@@ -1,0 +1,65 @@
+Based on the RHEL best practices skill file, I can provide you with a comprehensive answer about the proactive monitoring service included with your Red Hat subscription.
+
+## Answer
+
+The service you're referring to is **Red Hat Lightspeed** (formerly known as Red Hat Insights). This is a proactive monitoring and remediation service that is included with every RHEL subscription at no additional cost. Many people still refer to it as "Insights," which was its previous name.
+
+### What Red Hat Lightspeed provides:
+
+Red Hat Lightspeed analyzes registered systems and provides recommendations for:
+- **Security** - Identifies vulnerabilities and security exposures
+- **Performance** - Detects performance issues and optimization opportunities
+- **Availability** - Highlights potential availability risks
+- **Stability** - Recommends fixes for system stability issues
+
+The service includes several specific capabilities:
+- **Advisor** - Proactive recommendations for issues
+- **Vulnerability** - CVE exposure analysis for your systems
+- **Compliance** - OpenSCAP policy adherence tracking
+- **Patch** - Shows applicable errata and security updates
+- **Drift analysis** - Identifies configuration drift across systems
+
+### How to check if your servers are enrolled:
+
+**On each RHEL system**, run these commands to check enrollment status:
+
+```bash
+# Check if the Insights client is installed
+rpm -q insights-client
+
+# Check if the system is registered (if installed)
+sudo insights-client --status
+```
+
+**If the client is installed and registered**, you can also check:
+```bash
+# View the Insights client timer status
+systemctl status insights-client.timer
+```
+
+**To view your systems' data and recommendations:**
+
+Log in to the **Hybrid Cloud Console** at https://console.redhat.com and navigate to the Red Hat Insights section. There you can view:
+- All registered systems in your organization
+- Advisor recommendations
+- Vulnerability reports
+- Compliance data
+- Applicable patches and errata
+
+### If your systems are NOT enrolled:
+
+If the `insights-client` package is not installed or the system is not registered, you can enroll it with:
+
+```bash
+sudo dnf install insights-client
+sudo insights-client --register
+```
+
+The client runs periodically (via a systemd timer) to upload system metadata and configuration to Red Hat's analytics platform, where it's analyzed for issues. No sensitive data like passwords or customer application data is collected.
+
+### Key points:
+
+- This service is **included with your RHEL subscription** - there's no separate fee
+- Enrollment is **optional** but highly recommended for proactive issue detection
+- The service is **privacy-focused** - only system configuration and metadata is collected
+- You can manage all your enrolled systems from the centralized web console at console.redhat.com

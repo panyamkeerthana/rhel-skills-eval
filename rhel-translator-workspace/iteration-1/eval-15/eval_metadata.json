@@ -1,0 +1,6 @@
+{
+  "eval_id": 15,
+  "eval_name": "image-builder",
+  "prompt": "My team needs to build custom RHEL server images for AWS, Azure, and our on-prem VMware. Is there a native tool for that?",
+  "eval_notes": "Recommends Image Builder. Mentions composer-cli (RHEL 8\u20139) and image-builder CLI (RHEL 10). Notes support for cloud, VM, edge, and ISO output formats."
+}

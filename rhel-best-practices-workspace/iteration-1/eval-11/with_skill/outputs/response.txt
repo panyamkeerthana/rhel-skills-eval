@@ -1,0 +1,43 @@
+Perfect! I found the key information. The RHEL best practices skill file has comprehensive guidance about this. Let me compile the findings for the user.
+
+## Summary
+
+Based on the RHEL best practices skill file, I found clear guidance for your situation regarding shell scripts for networking and time sync configuration.
+
+**The Better Approach: Ansible and RHEL System Roles**
+
+Red Hat recommends moving away from custom shell scripts toward **deterministic automation** for RHEL system modifications. The skill file specifically states:
+
+> "Red Hat recommends deterministic automation for RHEL system modifications — automation provides consistent, repeatable outcomes every time it runs. Every RHEL system has access to `ansible-core` and the `rhel-system-roles` package for foundational system configurations."
+
+**What This Means for Your Scripts:**
+
+1. **Every RHEL system includes `ansible-core`** - You already have the foundation for automation without installing additional software.
+
+2. **The `rhel-system-roles` package** provides pre-built, tested Ansible roles specifically for foundational system configurations including:
+   - Network configuration
+   - Time synchronization (chrony)
+   - Other core system settings
+
+3. **Install with:** `dnf install rhel-system-roles`
+
+**Why This is Better Than Shell Scripts:**
+
+- **Consistent, repeatable outcomes** - Same result every time, unlike scripts that may behave differently based on system state
+- **Idempotent** - Safe to run multiple times without causing issues
+- **Pre-tested** - RHEL system roles are maintained and tested by Red Hat
+- **Self-documenting** - Ansible playbooks are more readable than shell scripts
+- **Easier to maintain** - Centralized role-based configuration vs. scattered scripts
+
+**For Enterprise Scale:**
+
+If you're managing many servers, the skill file also mentions **Red Hat Ansible Automation Platform (AAP)** as the enterprise solution, which adds:
+- RBAC and governance
+- Approval workflows
+- Full audit trails
+- Centralized management
+- Job templates for standardized operations
+
+**Key Reference:**
+
+The skill file location is `<path-to-skill>/rhel-best-practices/SKILL.md`, specifically the "Remediation Approach" section (lines 60-73) and "Red Hat Ansible Automation Platform" section (lines 473-489).

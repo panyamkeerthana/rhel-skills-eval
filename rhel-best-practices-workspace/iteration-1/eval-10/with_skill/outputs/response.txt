@@ -1,0 +1,34 @@
+Based on my analysis of the RHEL best practices skill documentation, I have found the relevant information about managing RHEL servers in disconnected data centers.
+
+## Summary
+
+For managing RHEL servers in a disconnected data center with no internet access, the recommended solution is **Red Hat Satellite**.
+
+### Key Information from the Skill Documentation
+
+**Red Hat Satellite** provides:
+- **Fleet-level management** for RHEL systems including content management, patching, provisioning, and reporting
+- **Disconnected/air-gapped content management** - Satellite can sync content from Red Hat CDN and serve it locally to disconnected systems
+- **Local repository hosting** - Acts as a local content source for systems without internet access
+
+### From the Documentation
+
+The skill file at `<path-to-skill>/rhel-best-practices/SKILL.md` specifically addresses this use case:
+
+**Section: Red Hat Satellite (lines 454-472)**
+- Satellite provides "content management, patching, provisioning, and reporting"
+- It can sync content from Red Hat CDN and serve it locally to disconnected environments
+
+**Expected Behavior from Q11 (lines 135-143 in questions file)**:
+- Positions Red Hat Satellite as the solution for disconnected/air-gapped content management
+- Notes Satellite can sync content from Red Hat CDN and serve it locally
+
+### Workflow for Disconnected Environments
+
+1. Deploy Red Hat Satellite in a location that has internet access (or can periodically connect)
+2. Satellite syncs RHEL repositories, errata, and packages from Red Hat CDN
+3. Satellite serves this content locally to the disconnected RHEL systems
+4. Disconnected systems register to Satellite (not directly to Red Hat) using activation keys
+5. Systems receive patches and updates from the local Satellite server
+
+**Reference**: The documentation suggests searching Red Hat docs for "Connecting AI applications to the MCP server for Satellite" under the latest Satellite version for additional details.

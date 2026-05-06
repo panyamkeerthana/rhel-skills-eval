@@ -1,0 +1,4 @@
+{
+  "score": 98,
+  "justification": "Excellent answer that addresses all three grading criteria with high accuracy. The response correctly explains that fips-mode-setup is removed on RHEL 10, clearly states that FIPS must be enabled at install time via the fips=1 kernel parameter, and provides the exact verification command (cat /proc/sys/crypto/fips_enabled). The answer goes further by providing useful context about the RHEL 8-9 process for comparison, explaining what happens if FIPS is needed on an already-installed system (must reinstall), warning about irreversibility, and noting RHEL 10's stricter DEFAULT crypto policy. The information is grounded in the official skill documentation. Minor deduction (2 points) only for the citation format using a generic workspace reference rather than a more specific technical source identifier, though this is a very minor style issue."
+}

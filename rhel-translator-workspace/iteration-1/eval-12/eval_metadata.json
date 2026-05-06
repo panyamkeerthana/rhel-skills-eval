@@ -1,0 +1,6 @@
+{
+  "eval_id": 12,
+  "eval_name": "virtualization",
+  "prompt": "I need to run some VMs on my RHEL 9 workstation. What's the recommended setup?",
+  "eval_notes": "Recommends KVM + libvirt. Shows key virsh commands. Notes virt-manager GUI is deprecated on RHEL 9+ and recommends the web console for graphical management."
+}

@@ -1,0 +1,5 @@
+Yes, RHEL includes the web console, a built-in browser-based management interface. It provides a comprehensive dashboard for managing your server including service status, log viewing, storage management, user administration, network configuration, and more. The web console is based on the upstream Cockpit project and runs on port 9090.
+
+To set it up, install and enable the cockpit service, then configure your firewall to allow access. Run: `sudo dnf install cockpit`, `sudo systemctl enable --now cockpit.socket`, `sudo firewall-cmd --add-service=cockpit --permanent`, and `sudo firewall-cmd --reload`. Once installed, access it at https://<hostname>:9090 using your system credentials.
+
+The web console is particularly useful for viewing systemd journal logs with filters, managing virtual machines (via KVM/libvirt integration), monitoring performance metrics in real-time, and handling storage tasks like creating LVM volumes or managing Stratis pools. It provides a modern alternative to CLI-only workflows without requiring third-party tools like Webmin.
